@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 
-export default function OrderConfirmationPage() {
+export default function OrderConfirmationPage() {\n  return <Suspense fallback={<main className="page-wrap section-wrap"><p>Loading order details…</p></main>}><ConfirmationContent /></Suspense>;\n}\n\nfunction ConfirmationContent() {
   const params = useSearchParams();
   const orderId = params.get("id");
   const [order,setOrder] = useState(null);
