@@ -37,11 +37,11 @@ export default function HomePage() {
       </section>
 
       <section className="section-wrap section-block">
-        <div className="section-heading"><div><div className="eyebrow">THE SHORTLIST</div><h2>Worth a closer look.</h2><p>A few standouts we think you'll love.</p></div><Link className="text-link" href="/discover">Shop all picks <Icon name="arrow-up-right" /></Link></div>
+        <div className="section-heading"><div><div className="eyebrow">THE SHORTLIST</div><h2>Worth a closer look.</h2><p>A few standouts we think you&apos;ll love.</p></div><Link className="text-link" href="/discover">Shop all picks <Icon name="arrow-up-right" /></Link></div>
         <ProductGrid products={featured} />
       </section>
 
-      <section className="assistant-banner section-wrap"><div className="assistant-orb"><Icon name="sparkles" /></div><div><div className="eyebrow">A LITTLE HELP GOES A LONG WAY</div><h2>Tell us what you're looking for.</h2><p>Our shopping assistant helps narrow down the options based on your needs and budget.</p></div><Link className="button button-dark" href="/assistant">Find my fit <Icon name="arrow-up-right" /></Link></section>
+      <section className="assistant-banner section-wrap"><div className="assistant-orb"><Icon name="sparkles" /></div><div><div className="eyebrow">A LITTLE HELP GOES A LONG WAY</div><h2>Tell us what you&apos;re looking for.</h2><p>Our shopping assistant helps narrow down the options based on your needs and budget.</p></div><Link className="button button-dark" href="/assistant">Find my fit <Icon name="arrow-up-right" /></Link></section>
 
       <section className="section-wrap section-block"><div className="section-heading"><div><div className="eyebrow">LOVED FOR A REASON</div><h2>Customer favourites.</h2></div><Link className="text-link" href="/discover">Explore more <Icon name="arrow-up-right" /></Link></div><ProductGrid products={bestSellers} /></section>
     </main>
