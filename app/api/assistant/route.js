@@ -8,13 +8,9 @@ export async function POST(request) {
       return Response.json({ error:"Query must be between 1 and 500 characters." }, { status:400 });
     }
 
-    // A deterministic, catalogue-grounded fallback is always available.
-    // Hosted AI can be enabled later without changing the client contract.
     const result = answerShoppingQuery(query);
     const apiKey = process.env.GEMINI_API_KEY;
     if (apiKey) {
-      // Keep the provider secret server-side. The local result remains the safe
-      // fallback if the provider request fails or its response is malformed.
       try {
         const providerResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(apiKey), {
           method:"POST",
