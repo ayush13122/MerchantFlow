@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PRODUCTS, CATEGORIES, searchProducts, formatPrice } from "@/lib/products";
 import { ProductGrid } from "@/components/ProductGrid";
 import { Icon } from "@/components/Icon";
 
-export default function DiscoverPage() {
+export default function DiscoverPage() {\n  return <Suspense fallback={<main className="page-wrap section-wrap"><p>Loading collection…</p></main>}><DiscoverContent /></Suspense>;\n}\n\nfunction DiscoverContent() {
   const params = useSearchParams();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(params.get("category") || "");
