@@ -12,3 +12,5 @@ const eslintConfig = [
     ignores: [".next/**", "node_modules/**", "coverage/**"]
   }
 ];
+
+export default eslintConfig;
