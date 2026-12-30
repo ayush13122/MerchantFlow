@@ -12,7 +12,7 @@ export async function POST(request) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (apiKey) {
       try {
-        const providerResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent, {
+        const providerResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {
           method:"POST",
           headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},
           body:JSON.stringify({
