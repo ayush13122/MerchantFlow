@@ -1,10 +1,8 @@
 # MerchantFlow
 
+[![LIVE DASHBOARD](https://img.shields.io/badge/♛_LIVE_DASHBOARD-OPEN-222222?style=for-the-badge&logo=vercel&logoColor=white)](https://merchant-flow-tan.vercel.app) [![OPEN APP](https://img.shields.io/badge/OPEN_APP-LAUNCH-ff4b55?style=for-the-badge&logo=vercel&logoColor=white)](https://merchant-flow-tan.vercel.app) An AI-assisted commerce storefront for discovering products, getting shopping guidance, managing a cart, and exploring a merchant growth dashboard.
+
 **Discover with intent. Shop with confidence. Grow with insight.**
-
-MerchantFlow is an AI-assisted commerce storefront and merchant experience. It brings together product discovery, guided shopping, cart and checkout, order visibility, and a lightweight growth workspace.
-
-This repository is an independent implementation inspired by the completeness and product scope of the public MerchantFlow reference repository. It uses original application code and design; it does not copy that repository's source files or assets.
 
 ## Product scope
 
