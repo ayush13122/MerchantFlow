@@ -12,9 +12,9 @@ export async function POST(request) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (apiKey) {
       try {
-        const providerResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+        const providerResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent, {
           method:"POST",
-          headers:{"Content-Type":"application/json"},
+          headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},
           body:JSON.stringify({
             systemInstruction:{parts:[{text:"You are a concise shopping assistant. Use only the provided catalogue context. Never invent product facts, availability, warranties, or discounts. Recommend products using their exact IDs."}]},
             contents:[{parts:[{text:"Customer request: "+query+"\nCatalogue: "+JSON.stringify(result.products.map(({id,name,price,description,features})=>({id,name,price,description,features})))}]}],
