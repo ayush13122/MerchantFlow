@@ -6,7 +6,15 @@ import { PRODUCTS, CATEGORIES, searchProducts, formatPrice } from "@/lib/product
 import { ProductGrid } from "@/components/ProductGrid";
 import { Icon } from "@/components/Icon";
 
-export default function DiscoverPage() {\n  return <Suspense fallback={<main className="page-wrap section-wrap"><p>Loading collection…</p></main>}><DiscoverContent /></Suspense>;\n}\n\nfunction DiscoverContent() {
+export default function DiscoverPage() {
+  return (
+    <Suspense fallback={<main className="page-wrap section-wrap"><p>Loading collection…</p></main>}>
+      <DiscoverContent />
+    </Suspense>
+  );
+}
+
+function DiscoverContent() {
   const params = useSearchParams();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(params.get("category") || "");
