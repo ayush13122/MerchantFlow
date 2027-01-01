@@ -1,30 +1,32 @@
 # MerchantFlow
 
-[![LIVE DASHBOARD](https://img.shields.io/badge/♛_LIVE_DASHBOARD-OPEN-222222?style=for-the-badge&logo=vercel&logoColor=white)](https://merchant-flow-tan.vercel.app) [![OPEN APP](https://img.shields.io/badge/OPEN_APP-LAUNCH-ff4b55?style=for-the-badge&logo=vercel&logoColor=white)](https://merchant-flow-tan.vercel.app) An AI-assisted commerce storefront for discovering products, getting shopping guidance, managing a cart, and exploring a merchant growth dashboard.
+[![LIVE DASHBOARD](https://img.shields.io/badge/LIVE_DASHBOARD-OPEN-222222?style=for-the-badge&logo=vercel&logoColor=white)](https://merchant-flow-tan.vercel.app) [![OPEN APP](https://img.shields.io/badge/OPEN_APP-LAUNCH-ff4b55?style=for-the-badge&logo=vercel&logoColor=white)](https://merchant-flow-tan.vercel.app)
 
-**Discover with intent. Shop with confidence. Grow with insight.**
+**Connect Intent. Drive Growth.**
 
-## Product scope
+MerchantFlow is an AI-assisted commerce experience that connects natural-language shopping intent with product discovery, recommendations, checkout, and merchant growth intelligence.
 
-- Responsive storefront with featured collections and category discovery
-- Search, filtering, sorting, and product detail views
-- Cart with quantity controls, savings, and persisted browser state
-- Checkout form with address validation and demo payment flow
-- Order confirmation and order history views
-- Shopping assistant with deterministic local catalog search and optional Gemini API integration
-- Merchant growth dashboard with sample conversion and revenue insights
-- Razorpay-ready server route, disabled until test/live credentials are configured
-- Environment validation, reusable UI components, and automated checks
+## Experience
 
-## Technology
+- **Intent-led homepage:** AI shopping preview, capability overview, journey map, and merchant-growth signals.
+- **Product discovery:** 24 sample products across electronics, fashion, home, beauty, sports, and travel, with search, category and price filters, sorting, product details, ratings, stock indicators, and discounts.
+- **Shopping assistant:** Conversational product discovery, suggested prompts, catalogue-grounded recommendations, and optional Gemini API support.
+- **Shopping cart:** Quantity controls, discount summary, and browser-persisted cart.
+- **Checkout:** Address validation, Razorpay Checkout integration for configured test credentials, and a clearly labelled demo-order fallback.
+- **Order history:** Browser-local order records and order confirmation.
+- **Growth command centre:** Illustrative KPIs, revenue charts, customer-intent mapping, AI insight cards, growth opportunities, and cross-sell previews.
 
-- Next.js App Router
-- React
-- CSS Modules and global design tokens
+## Tech stack
+
+- Next.js App Router and React
+- CSS-based responsive design system
 - Next.js Route Handlers
-- Optional Gemini and Razorpay integrations
+- Gemini API (optional)
+- Razorpay Checkout (optional; test mode recommended)
+- GitHub Actions for unit tests, lint, and production build
+- Vercel deployment
 
-## Quick start
+## Run locally
 
 Requirements: Node.js 20.9+ and npm.
 
@@ -36,60 +38,64 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Environment
+## Environment variables
 
-See [.env.example](.env.example). The app works in local demo mode without third-party credentials.
-
-- `GEMINI_API_KEY`: enables the hosted shopping assistant integration.
-- `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`: enable server-side Razorpay order creation and signature verification.
-
-Never expose secret values in client components or commit `.env.local`.
-
-## Useful commands
-
-```bash
-npm run dev       # local development
-npm run lint      # ESLint
-npm run test      # unit tests
-npm run build     # production build
-npm start         # serve production build
+```env
+GEMINI_API_KEY=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-## Application map
+Keep secrets server-side. Never commit `.env.local` or paste credentials into source files.
+
+- `GEMINI_API_KEY` enables the hosted assistant response. The local catalogue fallback works without it.
+- `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` enable server-side payment order creation and signature verification. Use Razorpay Test Mode first.
+
+After changing environment variables in Vercel, redeploy so the new values are available to the deployment.
+
+## Commands
+
+```bash
+npm run dev
+npm test
+npm run lint
+npm run build
+npm start
+```
+
+## Project structure
 
 ```text
 app/
   api/assistant/       Shopping assistant endpoint
-  api/payments/        Payment configuration and order endpoints
-  assistant/           Guided shopping assistant
+  api/payments/        Razorpay order and signature endpoints
+  assistant/           Conversational shopping assistant
   cart/                Cart
-  checkout/            Checkout
-  discover/            Product discovery
+  checkout/            Address and payment flow
+  discover/            Product discovery and filtering
+  growth/              Merchant growth intelligence
   orders/              Order history
-  order-confirmation/  Confirmation
-  growth/              Merchant analytics
-components/            Reusable UI
-context/               Cart and order state
-lib/                   Catalog, validation, analytics, helpers
-public/                Static assets
-tests/                 Automated tests
+  order-confirmation/  Order confirmation
+components/            Navigation, product cards, modal, icons
+context/               Cart state and local persistence
+lib/                   Product catalogue and assistant logic
+tests/                 Unit tests
 ```
 
-## Demo-mode boundaries
+## Demo and production boundaries
 
-Demo orders are stored in browser state and are not real transactions. The payment route refuses to create an order unless Razorpay credentials are configured. AI requests use a local catalog fallback when Gemini is unavailable. Replace sample catalog and analytics data with verified merchant data before production use.
+The product catalogue, ratings, stock levels, revenue charts, KPI values, and customer-intent examples are illustrative demo data. The growth dashboard labels sample analytics rather than claiming live sales.
 
-## Deployment
+The cart and order history currently use browser local storage. Razorpay payment signatures are verified server-side, but persistent order storage, customer accounts, webhook handling, webhook idempotency, inventory reservation, rate limiting, and production monitoring should be completed before accepting live customer payments.
 
-Deploy on Vercel or any Node.js host that supports Next.js. Configure environment variables in the hosting provider. Use test payment credentials first, configure webhook verification before enabling live payments, and review the security checklist before production launch.
+## Security
 
-## Security checklist
-
-- Keep API secrets server-side and out of Git.
-- Validate checkout and assistant payloads on the server.
-- Verify Razorpay signatures on the server before marking orders paid.
-- Add persistent database storage, authentication, CSRF/rate-limit protections, and webhook idempotency before production.
-- Do not treat browser-only demo orders as paid or fulfilment-ready.
+- Keep API secrets in Vercel environment variables or local `.env.local`.
+- Never expose `RAZORPAY_KEY_SECRET` or `GEMINI_API_KEY` to client-side code.
+- Use Razorpay Test Mode while validating checkout.
+- Do not treat demo orders as paid orders.
+- Add database-backed order records and webhook verification before production fulfilment.
 
 ## License
 
