@@ -1,4 +1,6 @@
-const paths = {\n  "home": <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></>,\n  "lock": <><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></>,
+const paths = {
+  "home": <><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></>,
+  "lock": <><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></>,
   "arrow-up-right": <><path d="M7 17 17 7M7 7h10v10"/></>,
   "arrow-right": <><path d="M5 12h14M13 6l6 6-6 6"/></>,
   "arrow-left": <><path d="M19 12H5M11 18l-6-6 6-6"/></>,
