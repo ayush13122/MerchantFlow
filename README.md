@@ -1,6 +1,6 @@
 # MerchantFlow
 
-[![LIVE DASHBOARD](https://img.shields.io/badge/LIVE_DASHBOARD-OPEN-222222?style=for-the-badge&logo=vercel&logoColor=white)](https://merchant-flow-tan.vercel.app) [![OPEN APP](https://img.shields.io/badge/OPEN_APP-LAUNCH-ff4b55?style=for-the-badge&logo=vercel&logoColor=white)](https://merchant-flow-tan.vercel.app)
+[![OPEN APP](https://img.shields.io/badge/OPEN_APP-LAUNCH-ff4b55?style=for-the-badge&logo=vercel&logoColor=white)](https://merchant-flow-tan.vercel.app)
 
 **Connect Intent. Drive Growth.**
 
