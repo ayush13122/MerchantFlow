@@ -65,7 +65,7 @@ export default function HomePage(){
       </section>
 
       <section className="journey-section">
-        <div className="center-heading"><span className="eyebrow">THE MERCHANTFLOW JOURNEY</span><h2 className="section-title">From intent to growth.</h2><p className="section-subtitle">One intelligent journey from the customer's first request to the merchant's next opportunity.</p></div>
+        <div className="center-heading"><span className="eyebrow">THE MERCHANTFLOW JOURNEY</span><h2 className="section-title">From intent to growth.</h2><p className="section-subtitle">One intelligent journey from the customer&apos;s first request to the merchant&apos;s next opportunity.</p></div>
         <div className="journey-steps">{journey.map(([number,title,desc])=><article className="journey-card" key={number}><span className="journey-number">{number}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
       </section>
 
