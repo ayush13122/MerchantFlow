@@ -9,7 +9,7 @@ MerchantFlow is an AI-assisted commerce experience that connects natural-languag
 ## Experience
 
 - **Intent-led homepage:** AI shopping preview, capability overview, journey map, and merchant-growth signals.
-- **Product discovery:** 24 sample products across electronics, fashion, home, beauty, sports, and travel, with search, category and price filters, sorting, product details, ratings, stock indicators, and discounts.
+- **Product discovery:** 60 sample products (10 in each of six categories) across electronics, fashion, home, beauty, sports, and travel, with search, category and price filters, sorting, product details, ratings, stock indicators, and discounts.
 - **Shopping assistant:** Conversational product discovery, suggested prompts, catalogue-grounded recommendations, and optional Gemini API support.
 - **Shopping cart:** Quantity controls, discount summary, and browser-persisted cart.
 - **Checkout:** Address validation, Razorpay Checkout integration for configured test credentials, and a clearly labelled demo-order fallback.
