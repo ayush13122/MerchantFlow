@@ -84,12 +84,12 @@ export default function HomePage(){
       </section>
 
       <section className="homepage-section">
-        <div className="section-head"><div><span className="eyebrow">CURATED COLLECTIONS</span><h2 className="section-title">Explore by category.</h2><p className="section-subtitle">A diverse demo catalogue across everyday technology, style, home and travel.</p></div><Link href="/discover" className="text-link">All products <Icon name="arrow-up-right" size={14}/></Link></div>
+        <div className="section-head"><div><span className="eyebrow">CURATED COLLECTIONS</span><h2 className="section-title">Explore by category.</h2><p className="section-subtitle">Explore products across technology, style, home and travel.</p></div><Link href="/discover" className="text-link">All products <Icon name="arrow-up-right" size={14}/></Link></div>
         <div className="category-showcase">{CATEGORIES.filter(c=>c.id!=="all").map(cat=><Link key={cat.id} className="category-showcase-card" href={`/discover?category=${cat.id}`}><span>{cat.emoji}</span><div><strong>{cat.label}</strong><small>Explore curated picks <Icon name="arrow-up-right" size={10}/></small></div></Link>)}</div>
       </section>
 
       <section className="homepage-section">
-        <div className="section-head"><div><span className="eyebrow">THE SHORTLIST</span><h2 className="section-title">Products worth a closer look.</h2><p className="section-subtitle">A few standouts from the MerchantFlow demo catalogue.</p></div><Link href="/discover" className="text-link">Discover everything <Icon name="arrow-up-right" size={14}/></Link></div>
+        <div className="section-head"><div><span className="eyebrow">THE SHORTLIST</span><h2 className="section-title">Products worth a closer look.</h2><p className="section-subtitle">A selection of products worth exploring.</p></div><Link href="/discover" className="text-link">Discover everything <Icon name="arrow-up-right" size={14}/></Link></div>
         <div className="featured-grid">{featured.map(p=><ProductCard key={p.id} product={p} onClick={setSelected}/>)}</div>
       </section>
 
