@@ -325,3 +325,38 @@ body{background:var(--bg);color:var(--text)}
  .account-order-foot>div:last-child{grid-column:1/-1}
  .confirmation-meta-grid{grid-template-columns:1fr}
 }
+
+
+/* Light-theme finishing details */
+.product-modal{background:#fff;border-color:#e1e8f1;box-shadow:0 28px 85px rgba(27,48,80,.22)}
+.modal-content h2{color:#1c2b42}
+.modal-rating b{color:#2d3c54}.modal-rating small{color:#8290a2}
+.modal-description{color:#65748a}
+.features-title{color:#34455e}
+.feature-list li{color:#586981}
+.modal-close{background:rgba(255,255,255,.94);color:#34445b;border-color:#dce4ee}
+.modal-stock{color:#64748b}
+.modal-image{background:#f3f6fa}
+.modal-content .demo-disclaimer{color:#8a96a6}
+.kpi-card,.kpi-card.highlight{background:#fff;border-color:#e2e9f1}
+.kpi-label{color:#76849a}
+.kpi-change{color:#17835f}
+.bar-value{color:#65748a}
+.bar-label{color:#7d899b}
+.horizontal-track{background:#eaf0f7}
+.table-badge{background:#edf4ff;color:#2868c9}
+.intent-table th{background:#f7f9fc;color:#7b8799}
+.intent-table td{color:#596980}
+.growth-period{color:#718097}
+.growth-section .chart-card h3{color:#26364e}
+.growth-section .insight-card{background:#fff;border:1px solid #e2e9f1;box-shadow:0 6px 20px rgba(26,45,75,.04)}
+.growth-section .insight-card strong{color:#25344b}
+.growth-section .insight-card p{color:#6b7a8f}
+.growth-section .insight-action{color:#16805d}
+.growth-section .opportunity-card strong{color:#25344b}
+.growth-section .opportunity-card p{color:#6d7b8e}
+.growth-section .signal-index{background:#edf4ff;color:#2868c9}
+.growth-section .cross-sell-grid .product-card{background:#fff}
+.site-footer .footer-brand-col p{color:#68768b}
+.site-footer .footer-main>div>a:not(.brand),.site-footer .footer-main>div>span{color:#6f7d91}
+.site-footer .footer-bottom{color:#8994a3}
