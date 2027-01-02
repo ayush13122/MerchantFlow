@@ -32,7 +32,9 @@ const paths = {
   "shield-check": <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></>,
   "check-circle": <><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></>,
   "map-pin": <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
-  "clipboard-check": <><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1m-8 8 3 3 6-6"/></>
+  "clipboard-check": <><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1m-8 8 3 3 6-6"/></>,
+  "alert-circle": <><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></>,
+  "zap": <path d="m13 2-3 9h7L9 22l3-9H5l8-11Z"/>
 };
 
 export function Icon({ name, size = 18, className = "" }) {
