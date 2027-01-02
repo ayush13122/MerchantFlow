@@ -19,7 +19,7 @@ export default function OrdersPage(){
       <span className="page-count">{orders.length} {orders.length===1?"ORDER":"ORDERS"}</span>
     </header>
     {!ready?<div className="empty-cart"><p>Loading your orders…</p></div>:!orders.length?
-      <div className="empty-cart"><span><Icon name="package" size={26}/></span><h2>No orders yet</h2><p>Your completed Razorpay payments and clearly labelled demo orders will appear here.</p><Link className="button button-primary" href="/discover">Start shopping <Icon name="arrow-up-right" size={13}/></Link></div>
+      <div className="empty-cart"><span><Icon name="package" size={26}/></span><h2>No orders yet</h2><p>Your purchases, payment status and delivery details will appear here.</p><Link className="button button-primary" href="/discover">Start shopping <Icon name="arrow-up-right" size={13}/></Link></div>
       :<div className="orders-list">{orders.map(order=>{
         const verified=order.paymentStatus==="Verified";
         return <article className="account-order-card" key={order.id}>
