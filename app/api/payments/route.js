@@ -1,4 +1,18 @@
 import crypto from "node:crypto";
+import { findProduct } from "@/lib/products";
+
+function calculateCartAmount(items){
+  if(!Array.isArray(items)||items.length===0||items.length>30)return null;
+  let subtotal=0;
+  for(const item of items){
+    const product=findProduct(item?.id);
+    const quantity=Number(item?.quantity);
+    if(!product||!product.inStock||!Number.isInteger(quantity)||quantity<1||quantity>10)return null;
+    subtotal+=product.price*quantity;
+  }
+  const amount=Math.round(subtotal*100);
+  return Number.isInteger(amount)&&amount>=100&&amount<=10000000?amount:null;
+}
 
 function razorpayConfigured(){
   return Boolean(process.env.RAZORPAY_KEY_ID&&process.env.RAZORPAY_KEY_SECRET);
@@ -33,8 +47,8 @@ export async function POST(request){
     if(!razorpayConfigured())return Response.json({error:"Razorpay is not configured. No payment can be collected."},{status:503});
 
     if(body.action==="create-order"){
-      const amount=Number(body.amount);
-      if(!Number.isInteger(amount)||amount<100||amount>10000000)return Response.json({error:"Invalid payment amount."},{status:400});
+      const amount=calculateCartAmount(body.items);
+      if(!amount)return Response.json({error:"Invalid cart. Refresh your cart and try again."},{status:400});
       const response=await razorpayRequest("/orders",{
         method:"POST",
         body:JSON.stringify({amount,currency:"INR",receipt:"mf_"+Date.now(),notes:{source:"merchantflow"}})
@@ -45,8 +59,8 @@ export async function POST(request){
     }
 
     if(body.action==="create-qr"){
-      const amount=Number(body.amount);
-      if(!Number.isInteger(amount)||amount<100||amount>10000000)return Response.json({error:"Invalid QR payment amount."},{status:400});
+      const amount=calculateCartAmount(body.items);
+      if(!amount)return Response.json({error:"Invalid cart. Refresh your cart and try again."},{status:400});
       if(String(process.env.RAZORPAY_KEY_ID).startsWith("rzp_test_")){
         return Response.json({error:"A scannable merchant QR requires your Razorpay Live Mode account. Use the Razorpay test checkout while testing."},{status:409});
       }
