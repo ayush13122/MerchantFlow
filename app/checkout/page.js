@@ -15,7 +15,6 @@ const paymentMethods=[
   {id:"card",label:"Cards",description:"Credit and debit cards",icon:"credit-card"},
   {id:"netbanking",label:"Netbanking",description:"Pay through your bank",icon:"landmark"},
   {id:"wallet",label:"Wallet",description:"Supported digital wallets",icon:"wallet"},
-  {id:"paylater",label:"Pay Later",description:"Eligible providers",icon:"clock"},
   {id:"qr",label:"QR Code",description:"Scan and pay",icon:"qr-code"}
 ];
 
@@ -28,7 +27,6 @@ export default function CheckoutPage(){
   const [paymentConfig,setPaymentConfig]=useState({available:false,keyId:null,mode:"demo"});
   const [scriptReady,setScriptReady]=useState(false);
   const [activeMethod,setActiveMethod]=useState("upi");
-  const [discountCode,setDiscountCode]=useState("");
   const [qrCode,setQrCode]=useState(null);
   const [qrBusy,setQrBusy]=useState(false);
   const [qrMessage,setQrMessage]=useState("");
@@ -166,7 +164,6 @@ export default function CheckoutPage(){
             {activeMethod==="card"&&<><div className="payment-panel-heading"><div><strong>Credit & debit cards</strong><p>Visa, Mastercard, RuPay and other supported cards.</p></div><Icon name="credit-card" size={24}/></div><p className="payment-helper">Card details are entered only in Razorpay-hosted checkout. MerchantFlow does not collect or store card numbers or CVV.</p></>}
             {activeMethod==="netbanking"&&<><div className="payment-panel-heading"><div><strong>Netbanking</strong><p>Choose a participating bank in the secure Razorpay window.</p></div><Icon name="landmark" size={24}/></div><p className="payment-helper">Bank availability depends on Razorpay and your account configuration.</p></>}
             {activeMethod==="wallet"&&<><div className="payment-panel-heading"><div><strong>Wallets</strong><p>Supported wallets may appear in Razorpay Checkout.</p></div><Icon name="wallet" size={24}/></div><p className="payment-helper">Wallet availability varies by provider, merchant account and transaction.</p></>}
-            {activeMethod==="paylater"&&<><div className="payment-panel-heading"><div><strong>Pay Later</strong><p>Eligible providers may appear in the hosted checkout.</p></div><Icon name="clock" size={24}/></div><p className="payment-helper">Pay Later services require account/provider availability and customer eligibility.</p></>}
             {activeMethod==="qr"&&<div className="upi-qr-panel">
               <div className="payment-panel-heading"><div><strong>Scan your MerchantFlow Razorpay QR</strong><p>A unique, fixed-amount QR is generated for this order and goes to your own Razorpay merchant account.</p></div><Icon name="qr-code" size={26}/></div>
               {qrCode?.status==="pending"&&<div className="merchant-qr-view"><img src={qrCode.imageUrl} alt="MerchantFlow Razorpay payment QR"/><div><strong>{formatPrice(total)}</strong><span>Single-use UPI QR · Order-specific</span><small>Scan using a UPI app, then check payment status here.</small></div></div>}
@@ -187,7 +184,6 @@ export default function CheckoutPage(){
         <section className="checkout-order-card">
           <div className="checkout-order-title"><div><h2>Order Summary</h2><p>{cart.length} product lines · {cart.reduce((sum,item)=>sum+item.quantity,0)} items</p></div><Icon name="shopping-bag" size={20}/></div>
           <div className="checkout-order-items">{cart.map(item=><div className="checkout-order-item" key={item.id}><img src={item.product.image} alt={item.product.name}/><div className="checkout-item-main"><strong>{item.product.name}</strong><span>Qty: {item.quantity}</span><small>{formatPrice(item.product.price)} each</small></div><b>{formatPrice(item.product.price*item.quantity)}</b></div>)}</div>
-          <label className="discount-input-label">Discount code (display only)<span className="discount-input"><input value={discountCode} onChange={e=>setDiscountCode(e.target.value)} placeholder="Enter a discount code"/><button type="button" onClick={()=>setDiscountCode("")}>Clear</button></span></label>
           <div className="checkout-price-lines"><div><span>Original price</span><b>{formatPrice(originalTotal)}</b></div><div className="savings"><span>Catalogue savings</span><b>−{formatPrice(savings)}</b></div><div><span>Subtotal</span><b>{formatPrice(subtotal)}</b></div><div><span>Delivery</span><b className="free-delivery">Free</b></div></div>
           <div className="checkout-total"><div><span>Total payable</span><small>Demo catalogue pricing · INR</small></div><strong>{formatPrice(total)}</strong></div>
           <div className="checkout-saved"><Icon name="check-circle" size={16}/> You save {formatPrice(savings)} on this order</div>
