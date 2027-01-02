@@ -68,18 +68,6 @@ export async function POST(request){
     }
 
 
-    if(body.action==="get-upi-address"){
-      if(String(process.env.RAZORPAY_KEY_ID).startsWith("rzp_test_"))return Response.json({error:"A Live Mode merchant UPI address is not available from Test Mode credentials."},{status:409});
-      const response=await razorpayRequest("/payments/upi_addresses",{method:"GET"});
-      const data=await response.json();
-      if(!response.ok)return Response.json({error:data.error?.description||"Razorpay could not return an activated UPI address."},{status:502});
-      const list=Array.isArray(data.items)?data.items:[];
-      const active=list.find(item=>item.status==="active")||list[0];
-      const upiAddress=active?.address||active?.vpa||"";
-      if(!upiAddress)return Response.json({error:"No active merchant UPI address was returned by Razorpay."},{status:404});
-      return Response.json({upiAddress});
-    }
-
     if(body.action==="create-qr"){
       if(livePaymentsBlocked())return Response.json({error:"Live QR payments are disabled until MerchantFlow has verified prices, inventory and persistent order fulfilment."},{status:403});
       const amount=calculateCartAmount(body.items);
