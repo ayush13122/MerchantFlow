@@ -249,3 +249,10 @@ body{background:#05080f;color:#f8fafc}
 .reference-setup-note{color:#e7b967}
 .reference-pay-button:focus-visible,.reference-payment-tab:focus-visible{outline:2px solid #78a8ff;outline-offset:2px}
 @media(max-width:1000px){.checkout-reference-side{grid-template-columns:1fr}.checkout-reference-summary{grid-row:auto}}
+
+
+.reference-upi-id{display:flex;align-items:center;justify-content:center;gap:8px;color:#aebbd0;font-size:11px;margin:2px 0 0;flex-wrap:wrap}
+.reference-upi-id strong{color:#f1f5fb;font-weight:700}
+.reference-upi-id button,.reference-upi-id-load{border:1px solid #34445d;background:#18253a;color:#aac9ff;border-radius:6px;padding:5px 9px;font-size:10px;cursor:pointer}
+.reference-upi-id-load:hover,.reference-upi-id button:hover{background:#223553}
+.reference-qr-tab h3{font:800 17px Manrope;color:#f8fafc;margin:0}
