@@ -9,7 +9,7 @@ import { Icon } from "@/components/Icon";
 const prompts=["Find wireless headphones under ₹7,000","Help me choose a laptop for college","Show me running shoes for daily workouts","Find a travel backpack with a laptop sleeve"];
 
 export default function AssistantPage(){
-  const [messages,setMessages]=useState([{id:"welcome",role:"assistant",text:"Hi! I'm MerchantFlow AI. Tell me what you're looking for, what matters most, or how much you'd like to spend. I'll help you build a shortlist from the demo catalogue.",products:[]}]);
+  const [messages,setMessages]=useState([{id:"welcome",role:"assistant",text:"Hi! I'm MerchantFlow AI. Tell me what you're looking for, what matters most, or how much you'd like to spend. I'll help you build a shortlist from the MerchantFlow catalogue.",products:[]}]);
   const [input,setInput]=useState("");
   const [busy,setBusy]=useState(false);
   const [selected,setSelected]=useState(null);
@@ -51,7 +51,7 @@ export default function AssistantPage(){
       </section>
       <aside className="assistant-aside">
         <div className="aside-card"><span className="eyebrow">TRY A PROMPT</span><h3>What are you shopping for?</h3>{prompts.map(prompt=><button className="prompt-suggestion" key={prompt} onClick={()=>send(prompt)}>{prompt}<Icon name="arrow-up-right" size={13}/></button>)}</div>
-        <div className="aside-card"><span className="eyebrow">HOW IT WORKS</span><h3>Recommendations with context.</h3><p>MerchantFlow uses your budget and product requirements to find relevant products in its current demo catalogue. Confirm product details before purchasing.</p></div>
+        <div className="aside-card"><span className="eyebrow">HOW IT WORKS</span><h3>Recommendations with context.</h3><p>MerchantFlow uses your budget and product requirements to find relevant products in the MerchantFlow catalogue. Confirm product details before purchasing.</p></div>
       </aside>
     </div>
     {selected&&<ProductModal product={selected} onClose={()=>setSelected(null)}/>}
