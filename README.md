@@ -12,9 +12,10 @@ MerchantFlow is an AI-assisted commerce experience that connects natural-languag
 - **Product discovery:** 60 sample products (10 in each of six categories) across electronics, fashion, home, beauty, sports, and travel, with search, category and price filters, sorting, product details, ratings, stock indicators, and discounts.
 - **Shopping assistant:** Conversational product discovery, suggested prompts, catalogue-grounded recommendations, and optional Gemini API support.
 - **Shopping cart:** Quantity controls, discount summary, and browser-persisted cart.
-- **Checkout:** Address validation, Razorpay Checkout integration for configured test credentials, and a clearly labelled demo-order fallback.
+- **Checkout:** Customer and shipping details, detailed order summary, discount-savings breakdown, Razorpay Standard Checkout, and an optional amount-bound UPI QR flow for eligible Live Mode accounts. A clearly labelled demo-order fallback remains when payment credentials are unavailable.
 - **Order history:** Browser-local order records and order confirmation.
 - **Growth command centre:** Illustrative KPIs, revenue charts, customer-intent mapping, AI insight cards, growth opportunities, and cross-sell previews.
+- **Customer order area:** Order confirmation and browser-local order history with payment state and delivery details.
 
 ## Tech stack
 
@@ -22,7 +23,8 @@ MerchantFlow is an AI-assisted commerce experience that connects natural-languag
 - CSS-based responsive design system
 - Next.js Route Handlers
 - Gemini API (optional)
-- Razorpay Checkout (optional; test mode recommended)
+- Razorpay Standard Checkout (optional; test mode recommended)
+- Razorpay UPI QR Codes API (optional; requires Live Mode and account feature activation)
 - GitHub Actions for unit tests, lint, and production build
 - Vercel deployment
 
@@ -51,6 +53,7 @@ Keep secrets server-side. Never commit `.env.local` or paste credentials into so
 
 - `GEMINI_API_KEY` enables the hosted assistant response. The local catalogue fallback works without it.
 - `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` enable server-side payment order creation and signature verification. Use Razorpay Test Mode first.
+- The order-specific UPI QR option uses Razorpay's QR Codes API, which must be activated for the merchant account and uses Live Mode for scannable merchant QR payments. If QR Codes are not enabled, use the Razorpay-hosted Standard Checkout; available methods are account-dependent.
 
 After changing environment variables in Vercel, redeploy so the new values are available to the deployment.
 
@@ -85,9 +88,9 @@ tests/                 Unit tests
 
 ## Demo and production boundaries
 
-The product catalogue, ratings, stock levels, revenue charts, KPI values, and customer-intent examples are illustrative demo data. The growth dashboard labels sample analytics rather than claiming live sales.
+The product catalogue, ratings, stock levels, revenue charts, KPI values, discounts, and customer-intent examples are illustrative demo data. The growth dashboard labels sample analytics rather than claiming live sales.
 
-The cart and order history currently use browser local storage. Razorpay payment signatures are verified server-side, but persistent order storage, customer accounts, webhook handling, webhook idempotency, inventory reservation, rate limiting, and production monitoring should be completed before accepting live customer payments.
+The cart and order history currently use browser local storage. Standard Checkout payment signatures are verified server-side; the optional QR flow checks payment capture status with Razorpay. Persistent order storage, customer accounts, payment and QR webhooks, webhook idempotency, inventory reservation, coupon validation, rate limiting, and production monitoring should be completed before accepting live customer payments.
 
 ## Security
 
