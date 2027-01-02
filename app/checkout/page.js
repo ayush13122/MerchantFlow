@@ -1,4 +1,4 @@
-// MerchantFlow checkout upgrade
+// MerchantFlow checkout with hosted Razorpay payment and optional dynamic UPI QR
 "use client";
 
 import Script from "next/script";
@@ -15,7 +15,8 @@ const paymentMethods=[
   {id:"card",label:"Cards",description:"Credit and debit cards",icon:"credit-card"},
   {id:"netbanking",label:"Netbanking",description:"Pay through your bank",icon:"landmark"},
   {id:"wallet",label:"Wallet",description:"Supported digital wallets",icon:"wallet"},
-  {id:"paylater",label:"Pay Later",description:"Available providers at checkout",icon:"clock"},
+  {id:"paylater",label:"Pay Later",description:"Eligible providers",icon:"clock"},
+  {id:"qr",label:"QR Code",description:"Scan and pay",icon:"qr-code"}
 ];
 
 export default function CheckoutPage(){
@@ -24,13 +25,16 @@ export default function CheckoutPage(){
   const [form,setForm]=useState(initial);
   const [errors,setErrors]=useState({});
   const [busy,setBusy]=useState(false);
-  const [paymentConfig,setPaymentConfig]=useState({available:false,keyId:null});
+  const [paymentConfig,setPaymentConfig]=useState({available:false,keyId:null,mode:"demo"});
   const [scriptReady,setScriptReady]=useState(false);
   const [activeMethod,setActiveMethod]=useState("upi");
   const [discountCode,setDiscountCode]=useState("");
+  const [qrCode,setQrCode]=useState(null);
+  const [qrBusy,setQrBusy]=useState(false);
+  const [qrMessage,setQrMessage]=useState("");
   const total=subtotal;
 
-  useEffect(()=>{fetch("/api/payments").then(r=>r.json()).then(setPaymentConfig).catch(()=>setPaymentConfig({available:false,keyId:null}));},[]);
+  useEffect(()=>{fetch("/api/payments").then(r=>r.json()).then(setPaymentConfig).catch(()=>setPaymentConfig({available:false,keyId:null,mode:"demo"}));},[]);
   function handleChange(event){setForm(current=>({...current,[event.target.name]:event.target.value}));}
   function validate(){
     const next={};
@@ -75,13 +79,13 @@ export default function CheckoutPage(){
         order_id:orderData.id,
         prefill:{name:form.name,email:form.email,contact:form.phone},
         notes:{delivery_city:form.city},
-        theme:{color:"#3478f6"},
+        theme:{color:"#3478e5"},
         handler:async response=>{
           try{
             const verified=await fetch("/api/payments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"verify-signature",orderId:response.razorpay_order_id,paymentId:response.razorpay_payment_id,signature:response.razorpay_signature})});
             const verification=await verified.json();
             if(!verified.ok||!verification.valid)throw new Error("Payment verification failed. Do not retry until you check payment status.");
-            saveOrder("Razorpay","Verified");
+            saveOrder("Razorpay Checkout","Verified");
           }catch(error){setErrors({form:error.message||"Payment verification failed."});setBusy(false);}
         },
         modal:{ondismiss:()=>setBusy(false)}
@@ -89,6 +93,40 @@ export default function CheckoutPage(){
       checkout.on("payment.failed",response=>{setErrors({form:response.error?.description||"Payment failed. Try again."});setBusy(false);});
       checkout.open();
     }catch(error){setErrors({form:error.message||"Unable to start Razorpay checkout."});setBusy(false);}
+  }
+  async function generateUpiQr(){
+    if(!validate()||!cart.length)return;
+    if(!paymentConfig.available){setQrMessage("Configure your Razorpay account keys before generating a payment QR.");return;}
+    if(paymentConfig.mode!=="live"){setQrMessage("A real scannable merchant QR requires Razorpay Live Mode. Use the Razorpay Test Checkout while testing.");return;}
+    setQrBusy(true);setQrMessage("");setQrCode(null);
+    try{
+      const response=await fetch("/api/payments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create-qr",amount:Math.round(total*100)})});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||"Could not create a Razorpay QR code.");
+      setQrCode({id:data.id,imageUrl:data.imageUrl,status:"pending",amount:data.amount,closeBy:data.closeBy});
+      setQrMessage("Scan this order-specific QR using any supported UPI app. This QR is linked to your Razorpay merchant account.");
+    }catch(error){setQrMessage(error.message||"QR generation failed. Use the secure Razorpay Checkout option below.");}
+    finally{setQrBusy(false);}
+  }
+  async function checkQrStatus(){
+    if(!qrCode?.id||qrBusy)return;
+    setQrBusy(true);setQrMessage("Checking payment status directly with Razorpay…");
+    try{
+      const response=await fetch("/api/payments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"check-qr",qrId:qrCode.id})});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||"Unable to check payment status.");
+      if(data.status==="paid"){
+        setQrCode(current=>({...current,status:"paid"}));
+        setQrMessage("Payment received and confirmed by Razorpay.");
+        saveOrder("Razorpay UPI QR","Verified");
+      }else if(data.status==="expired"){
+        setQrCode(current=>({...current,status:"expired"}));
+        setQrMessage("This QR has expired. Generate a new QR or use Razorpay Checkout.");
+      }else{
+        setQrMessage("Payment is not confirmed yet. Complete the UPI payment and check again.");
+      }
+    }catch(error){setQrMessage(error.message||"Payment status check failed.");}
+    finally{setQrBusy(false);}
   }
 
   if(!cart.length)return <main className="page-shell"><div className="empty-cart"><span><Icon name="bag"/></span><h2>Your bag is empty</h2><p>Add products before continuing to checkout.</p><Link href="/discover" className="button button-primary">Explore products</Link></div></main>;
@@ -118,22 +156,30 @@ export default function CheckoutPage(){
           </div>
         </section>
         <section className="checkout-section payment-section">
-          <div className="checkout-section-title"><span>3</span><div><h2>Payment Method</h2><p>Choose your preferred payment option.</p></div></div>
-          <div className="payment-status-row"><span className={paymentConfig.available?"status-indicator ready":"status-indicator demo"}><i/>{paymentConfig.available?"Razorpay configured":"Demo mode — payments disabled"}</span><span className="payment-powered">Secured checkout by Razorpay</span></div>
+          <div className="checkout-section-title"><span>3</span><div><h2>Payment Method</h2><p>Choose a payment experience. Final payment options are provided by Razorpay.</p></div></div>
+          <div className="payment-status-row"><span className={paymentConfig.available?"status-indicator ready":"status-indicator demo"}><i/>{paymentConfig.available?(paymentConfig.mode==="live"?"Razorpay Live Mode":"Razorpay Test Mode"):"Demo mode — payments disabled"}</span><span className="payment-powered">Secured checkout by Razorpay</span></div>
           <div className="payment-method-tabs" role="tablist" aria-label="Payment methods">
             {paymentMethods.map(method=><button type="button" role="tab" aria-selected={activeMethod===method.id} className={activeMethod===method.id?"payment-method-tab active":"payment-method-tab"} key={method.id} onClick={()=>setActiveMethod(method.id)}><Icon name={method.icon} size={18}/><span>{method.label}</span>{method.popular&&<small>Popular</small>}</button>)}
           </div>
           <div className="payment-method-panel">
-            {activeMethod==="upi"&&<><div className="payment-panel-heading"><div><strong>Pay using UPI</strong><p>UPI apps and options available in Razorpay Checkout.</p></div><span className="payment-method-symbol">UPI</span></div><div className="payment-apps"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span><span>Other UPI</span></div><p className="payment-helper">Choose your UPI app or enter your UPI ID in the secure Razorpay window.</p></>}
-            {activeMethod==="card"&&<><div className="payment-panel-heading"><div><strong>Credit & debit cards</strong><p>Visa, Mastercard and other supported cards.</p></div><Icon name="credit-card" size={24}/></div><p className="payment-helper">Card details are entered only in the Razorpay-hosted checkout. MerchantFlow does not collect or store card numbers or CVV.</p></>}
-            {activeMethod==="netbanking"&&<><div className="payment-panel-heading"><div><strong>Netbanking</strong><p>Choose a participating bank in the payment window.</p></div><Icon name="landmark" size={24}/></div><p className="payment-helper">Bank availability depends on Razorpay and your account configuration.</p></>}
+            {activeMethod==="upi"&&<><div className="payment-panel-heading"><div><strong>Pay using UPI</strong><p>Use your preferred UPI app. Razorpay can show a scan-to-pay QR on supported desktop checkout flows.</p></div><span className="payment-method-symbol">UPI</span></div><div className="payment-apps"><span>Google Pay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span><span>Other UPI apps</span></div><p className="payment-helper">Continue to the hosted Razorpay window to choose an available UPI app or scan the QR shown there.</p></>}
+            {activeMethod==="card"&&<><div className="payment-panel-heading"><div><strong>Credit & debit cards</strong><p>Visa, Mastercard, RuPay and other supported cards.</p></div><Icon name="credit-card" size={24}/></div><p className="payment-helper">Card details are entered only in Razorpay-hosted checkout. MerchantFlow does not collect or store card numbers or CVV.</p></>}
+            {activeMethod==="netbanking"&&<><div className="payment-panel-heading"><div><strong>Netbanking</strong><p>Choose a participating bank in the secure Razorpay window.</p></div><Icon name="landmark" size={24}/></div><p className="payment-helper">Bank availability depends on Razorpay and your account configuration.</p></>}
             {activeMethod==="wallet"&&<><div className="payment-panel-heading"><div><strong>Wallets</strong><p>Supported wallets may appear in Razorpay Checkout.</p></div><Icon name="wallet" size={24}/></div><p className="payment-helper">Wallet availability varies by provider, merchant account and transaction.</p></>}
-            {activeMethod==="paylater"&&<><div className="payment-panel-heading"><div><strong>Pay Later</strong><p>Eligible providers may appear in the hosted checkout.</p></div><Icon name="clock" size={24}/></div><p className="payment-helper">Pay-later services are shown only when enabled and supported by the payment provider.</p></>}
+            {activeMethod==="paylater"&&<><div className="payment-panel-heading"><div><strong>Pay Later</strong><p>Eligible providers may appear in the hosted checkout.</p></div><Icon name="clock" size={24}/></div><p className="payment-helper">Pay Later services require account/provider availability and customer eligibility.</p></>}
+            {activeMethod==="qr"&&<div className="upi-qr-panel">
+              <div className="payment-panel-heading"><div><strong>Scan your MerchantFlow Razorpay QR</strong><p>A unique, fixed-amount QR is generated for this order and goes to your own Razorpay merchant account.</p></div><Icon name="qr-code" size={26}/></div>
+              {qrCode?.status==="pending"&&<div className="merchant-qr-view"><img src={qrCode.imageUrl} alt="MerchantFlow Razorpay payment QR"/><div><strong>{formatPrice(total)}</strong><span>Single-use UPI QR · Order-specific</span><small>Scan using a UPI app, then check payment status here.</small></div></div>}
+              {qrCode?.status==="paid"&&<p className="qr-success"><Icon name="check-circle" size={16}/> Razorpay has confirmed this payment.</p>}
+              {qrCode?.status==="expired"&&<p className="qr-expired">This QR has expired. Generate a new one.</p>}
+              {qrMessage&&<p className="qr-message">{qrMessage}</p>}
+              {paymentConfig.mode==="live"&&paymentConfig.available?<div className="qr-actions">{!qrCode||qrCode.status!=="pending"?<button type="button" className="button button-primary" disabled={qrBusy} onClick={generateUpiQr}>{qrBusy?"Generating QR…":"Generate my Razorpay QR"}</button>:<button type="button" className="button button-primary" disabled={qrBusy} onClick={checkQrStatus}>{qrBusy?"Checking…":"I have paid — check status"}</button>}</div>:<p className="payment-helper">A scannable QR needs Razorpay Live Mode. In Test Mode, use the Razorpay test checkout below instead.</p>}
+            </div>}
           </div>
-          <div className="payment-security"><Icon name="lock" size={17}/><div><strong>Secure payment processing</strong><p>Payment details are handled by Razorpay. MerchantFlow verifies the payment signature on its server before recording a verified transaction.</p></div></div>
+          <div className="payment-security"><Icon name="lock" size={17}/><div><strong>Secure payment processing</strong><p>Payment details are handled by Razorpay. MerchantFlow verifies checkout signatures or checks QR payment status directly with Razorpay before recording a verified order.</p></div></div>
           {errors.form&&<p className="form-error">{errors.form}</p>}
           {paymentConfig.available?<button type="button" disabled={busy||!scriptReady} onClick={payWithRazorpay} className="button button-primary checkout-pay-button">{busy?"Opening secure checkout…":scriptReady?"Continue to Razorpay · "+formatPrice(total):"Loading payment gateway…"} <Icon name="arrow-right" size={15}/></button>:<button type="button" disabled={busy} onClick={placeDemoOrder} className="button button-secondary checkout-pay-button">{busy?"Creating demo order…":"Create demo order · "+formatPrice(total)} <Icon name="arrow-right" size={15}/></button>}
-          {!paymentConfig.available&&<p className="demo-warning">No money will be collected in demo mode. Configure Razorpay credentials in Vercel and redeploy to enable payment checkout.</p>}
+          {!paymentConfig.available&&<p className="demo-warning">No money will be collected in demo mode. Configure your Razorpay credentials in Vercel and redeploy to enable payment checkout.</p>}
         </section>
       </div>
 
@@ -145,7 +191,7 @@ export default function CheckoutPage(){
           <div className="checkout-price-lines"><div><span>Original price</span><b>{formatPrice(originalTotal)}</b></div><div className="savings"><span>Catalogue savings</span><b>−{formatPrice(savings)}</b></div><div><span>Subtotal</span><b>{formatPrice(subtotal)}</b></div><div><span>Delivery</span><b className="free-delivery">Free</b></div></div>
           <div className="checkout-total"><div><span>Total payable</span><small>Demo catalogue pricing · INR</small></div><strong>{formatPrice(total)}</strong></div>
           <div className="checkout-saved"><Icon name="check-circle" size={16}/> You save {formatPrice(savings)} on this order</div>
-          <p className="checkout-tax-note">Prices, discounts, taxes and shipping are illustrative demo catalogue values. Confirm actual merchant pricing before launch.</p>
+          <p className="checkout-tax-note">Prices, discounts, taxes and shipping are illustrative catalogue values. Verify actual pricing before accepting orders.</p>
           <Link href="/cart" className="checkout-edit-cart"><Icon name="arrow-left" size={13}/> Edit cart</Link>
         </section>
         <div className="checkout-trust-row"><div><Icon name="shield-check" size={18}/><span><b>Secure checkout</b><small>Hosted payment window</small></span></div><div><Icon name="lock" size={18}/><span><b>Protected details</b><small>No card data stored here</small></span></div></div>
