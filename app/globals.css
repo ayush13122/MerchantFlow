@@ -230,3 +230,22 @@
  .reference-trust-strip b{font-size:9px}
  .reference-trust-strip small{font-size:7px}
 }
+
+
+/* Final dark merchant storefront palette and checkout finishing overrides */
+body{background:#05080f;color:#f8fafc}
+.site-header{background:rgba(5,8,15,.9);border-bottom:1px solid rgba(42,58,81,.75)}
+.site-footer{background:#070c14;border-top-color:#1d2a3d}
+.brand-name{color:#f8fafc}.nav-link{color:#9bacbf}.nav-link:hover,.nav-link.active{color:#fff;background:#111c2b}
+.checkout-page{max-width:1200px;padding-top:34px}
+.checkout-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 27px}
+.checkout-heading h1{font:800 32px Manrope;color:#fff;margin:5px 0}
+.checkout-back{display:inline-flex;align-items:center;gap:8px;color:#5b93ff;font-size:13px;font-weight:600}
+.checkout-reference-layout .checkout-section-title{align-items:flex-start}
+.checkout-reference-layout .field input{display:block}
+.checkout-reference-layout .reference-input-wrap:before{display:none}
+.checkout-reference-layout .field-error{color:#fb7185}
+.reference-payment-security{margin-top:19px}
+.reference-setup-note{color:#e7b967}
+.reference-pay-button:focus-visible,.reference-payment-tab:focus-visible{outline:2px solid #78a8ff;outline-offset:2px}
+@media(max-width:1000px){.checkout-reference-side{grid-template-columns:1fr}.checkout-reference-summary{grid-row:auto}}
