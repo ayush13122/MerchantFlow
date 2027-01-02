@@ -62,6 +62,7 @@ export default function CheckoutPage(){
   async function payWithRazorpay(){
     if(!validate()||!cart.length)return;
     if(!paymentConfig.available){setErrors({form:"Razorpay is not configured. No payment can be collected from this deployment."});return;}
+    if(paymentConfig.mode==="live"&&!paymentConfig.livePaymentsEnabled){setErrors({form:"Live payments are disabled until verified product prices, inventory and persistent order fulfilment are ready. Use Razorpay Test Mode for now."});return;}
     if(!window.Razorpay){setErrors({form:"Razorpay checkout has not loaded. Refresh the page and try again."});return;}
     setBusy(true);setErrors({});
     try{
@@ -96,6 +97,7 @@ export default function CheckoutPage(){
     if(!validate()||!cart.length)return;
     if(!paymentConfig.available){setQrMessage("Configure your Razorpay account keys before generating a payment QR.");return;}
     if(paymentConfig.mode!=="live"){setQrMessage("A real scannable merchant QR requires Razorpay Live Mode. Use the Razorpay Test Checkout while testing.");return;}
+    if(!paymentConfig.livePaymentsEnabled){setQrMessage("Live QR payments are disabled until verified product prices, inventory and persistent fulfilment are ready.");return;}
     setQrBusy(true);setQrMessage("");setQrCode(null);
     try{
       const response=await fetch("/api/payments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create-qr",items:cart.map(item=>({id:item.id,quantity:item.quantity}))})});
@@ -155,7 +157,7 @@ export default function CheckoutPage(){
         </section>
         <section className="checkout-section payment-section">
           <div className="checkout-section-title"><span>3</span><div><h2>Payment Method</h2><p>Choose a payment experience. Final payment options are provided by Razorpay.</p></div></div>
-          <div className="payment-status-row"><span className={paymentConfig.available?"status-indicator ready":"status-indicator demo"}><i/>{paymentConfig.available?(paymentConfig.mode==="live"?"Razorpay Live Mode":"Razorpay Test Mode"):"Demo mode — payments disabled"}</span><span className="payment-powered">Secured checkout by Razorpay</span></div>
+          <div className="payment-status-row"><span className={paymentConfig.available?"status-indicator ready":"status-indicator demo"}><i/>{paymentConfig.available?(paymentConfig.mode==="live"?(paymentConfig.livePaymentsEnabled?"Razorpay Live Mode enabled":"Live Mode configured · payments disabled"):"Razorpay Test Mode"):"Demo mode — payments disabled"}</span><span className="payment-powered">Secured checkout by Razorpay</span></div>
           <div className="payment-method-tabs" role="tablist" aria-label="Payment methods">
             {paymentMethods.map(method=><button type="button" role="tab" aria-selected={activeMethod===method.id} className={activeMethod===method.id?"payment-method-tab active":"payment-method-tab"} key={method.id} onClick={()=>setActiveMethod(method.id)}><Icon name={method.icon} size={18}/><span>{method.label}</span>{method.popular&&<small>Popular</small>}</button>)}
           </div>
@@ -170,12 +172,12 @@ export default function CheckoutPage(){
               {qrCode?.status==="paid"&&<p className="qr-success"><Icon name="check-circle" size={16}/> Razorpay has confirmed this payment.</p>}
               {qrCode?.status==="expired"&&<p className="qr-expired">This QR has expired. Generate a new one.</p>}
               {qrMessage&&<p className="qr-message">{qrMessage}</p>}
-              {paymentConfig.mode==="live"&&paymentConfig.available?<div className="qr-actions">{!qrCode||qrCode.status!=="pending"?<button type="button" className="button button-primary" disabled={qrBusy} onClick={generateUpiQr}>{qrBusy?"Generating QR…":"Generate my Razorpay QR"}</button>:<button type="button" className="button button-primary" disabled={qrBusy} onClick={checkQrStatus}>{qrBusy?"Checking…":"I have paid — check status"}</button>}</div>:<p className="payment-helper">A scannable QR needs Razorpay Live Mode. In Test Mode, use the Razorpay test checkout below instead.</p>}
+              {paymentConfig.mode==="live"&&paymentConfig.available&&paymentConfig.livePaymentsEnabled?<div className="qr-actions">{!qrCode||qrCode.status!=="pending"?<button type="button" className="button button-primary" disabled={qrBusy} onClick={generateUpiQr}>{qrBusy?"Generating QR…":"Generate my Razorpay QR"}</button>:<button type="button" className="button button-primary" disabled={qrBusy} onClick={checkQrStatus}>{qrBusy?"Checking…":"I have paid — check status"}</button>}</div>:<p className="payment-helper">{paymentConfig.mode==="live"&&!paymentConfig.livePaymentsEnabled?"Live QR payments are disabled until MerchantFlow production checks are complete.":"A scannable QR needs Razorpay Live Mode and QR Codes activation. In Test Mode, use the Razorpay test checkout below instead."}</p>}
             </div>}
           </div>
           <div className="payment-security"><Icon name="lock" size={17}/><div><strong>Secure payment processing</strong><p>Payment details are handled by Razorpay. MerchantFlow verifies checkout signatures or checks QR payment status directly with Razorpay before recording a verified order.</p></div></div>
           {errors.form&&<p className="form-error">{errors.form}</p>}
-          {paymentConfig.available?<button type="button" disabled={busy||!scriptReady} onClick={payWithRazorpay} className="button button-primary checkout-pay-button">{busy?"Opening secure checkout…":scriptReady?"Continue to Razorpay · "+formatPrice(total):"Loading payment gateway…"} <Icon name="arrow-right" size={15}/></button>:<button type="button" disabled={busy} onClick={placeDemoOrder} className="button button-secondary checkout-pay-button">{busy?"Creating demo order…":"Create demo order · "+formatPrice(total)} <Icon name="arrow-right" size={15}/></button>}
+          {paymentConfig.available?<button type="button" disabled={busy||!scriptReady||(paymentConfig.mode==="live"&&!paymentConfig.livePaymentsEnabled)} onClick={payWithRazorpay} className="button button-primary checkout-pay-button">{busy?"Opening secure checkout…":scriptReady?"Continue to Razorpay · "+formatPrice(total):"Loading payment gateway…"} <Icon name="arrow-right" size={15}/></button>:<button type="button" disabled={busy} onClick={placeDemoOrder} className="button button-secondary checkout-pay-button">{busy?"Creating demo order…":"Create demo order · "+formatPrice(total)} <Icon name="arrow-right" size={15}/></button>}
           {!paymentConfig.available&&<p className="demo-warning">No money will be collected in demo mode. Configure your Razorpay credentials in Vercel and redeploy to enable payment checkout.</p>}
         </section>
       </div>
