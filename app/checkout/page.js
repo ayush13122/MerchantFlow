@@ -36,6 +36,8 @@ function CheckoutContent(){
   const [qrCode,setQrCode]=useState(null);
   const [qrBusy,setQrBusy]=useState(false);
   const [qrMessage,setQrMessage]=useState("");
+  const [upiAddress,setUpiAddress]=useState("");
+  const [upiAddressBusy,setUpiAddressBusy]=useState(false);
   const [paymentError,setPaymentError]=useState("");
   const total=subtotal;
   useEffect(()=>{const reason=params.get("payment_error");if(reason)setPaymentError(reason);},[params]);
@@ -90,6 +92,17 @@ function CheckoutContent(){
       checkout.on("payment.failed",response=>{setErrors({form:response.error?.description||"Payment failed. Please try again."});setBusy(false);});
       checkout.open();
     }catch(error){setErrors({form:error.message||"Unable to start Razorpay Checkout."});setBusy(false);}
+  }
+
+  async function loadMerchantUpiAddress(){
+    setUpiAddressBusy(true);
+    try{
+      const response=await fetch("/api/payments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"get-upi-address"})});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||"UPI address could not be loaded.");
+      setUpiAddress(data.upiAddress||"");
+    }catch(error){setQrMessage(error.message||"Unable to read Razorpay merchant UPI address.");}
+    finally{setUpiAddressBusy(false);}
   }
   async function generateUpiQr(){
     if(!validate()||!cart.length)return;
@@ -164,6 +177,8 @@ function CheckoutContent(){
                 <div className="reference-qr-area">
                   {qrCode?.status==="pending"?<img className="reference-qr-image" src={qrCode.imageUrl} alt="Your Razorpay merchant UPI QR"/>:<div className="reference-qr-placeholder"><Icon name="qr-code" size={54}/><span>Your Razorpay QR will appear here</span></div>}
                   <div className="reference-qr-copy">{qrCode?.status==="pending"?"Scan using any supported UPI app":"Generate an order-specific QR using your Razorpay account"}</div>
+                  {qrCode?.status!=="pending"&&paymentConfig.mode==="live"&&paymentConfig.available&&paymentConfig.livePaymentsEnabled&&!upiAddress?<button type="button" className="button button-secondary" disabled={upiAddressBusy} onClick={loadMerchantUpiAddress}>{upiAddressBusy?"Loading UPI ID…":"Show my Razorpay UPI ID"}</button>:null}
+                  {upiAddress&&<p className="reference-upi-id">UPI ID: <strong>{upiAddress}</strong> <button type="button" onClick={()=>navigator.clipboard?.writeText(upiAddress)}>Copy</button></p>}
                   {qrMessage&&<p className="reference-qr-message">{qrMessage}</p>}
                   {paymentConfig.mode==="live"&&paymentConfig.available&&paymentConfig.livePaymentsEnabled&&!qrCode?<button type="button" className="button button-secondary" disabled={qrBusy} onClick={generateUpiQr}>{qrBusy?"Generating QR…":"Generate UPI QR"}</button>:null}
                   {qrCode?.status==="pending"?<button type="button" className="button button-secondary" disabled={qrBusy} onClick={checkQrStatus}>{qrBusy?"Checking…":"I have paid — verify payment"}</button>:null}
