@@ -29,7 +29,7 @@ export default function HomePage(){
     <div className="home-shell">
       <section className="hero-section">
         <div className="hero-copy">
-          <span className="eyebrow"><i className="eyebrow-dot"/> AI GROWTH & AGENTIC COMMERCE</span>
+          <span className="eyebrow"><i className="eyebrow-dot"/> AI-ASSISTED COMMERCE PLATFORM</span>
           <h1>Commerce begins<br/>with <span>intent.</span></h1>
           <h2 className="hero-tagline">Connect Intent. Drive Growth.</h2>
           <p className="hero-description">MerchantFlow understands what customers want, discovers relevant products, guides decisions, and turns every interaction into a growth opportunity.</p>
