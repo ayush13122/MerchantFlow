@@ -4,6 +4,8 @@ import Script from "next/script";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState,useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/products";
 import { Icon } from "@/components/Icon";
@@ -18,7 +20,12 @@ const paymentMethods=[
 ];
 
 export default function CheckoutPage(){
+  return <Suspense fallback={<main className="page-shell"><p>Loading checkout…</p></main>}><CheckoutContent/></Suspense>;
+}
+
+function CheckoutContent(){
   const router=useRouter();
+  const params=useSearchParams();
   const {cart,subtotal,originalTotal,savings,clearCart}=useCart();
   const [form,setForm]=useState(initial);
   const [errors,setErrors]=useState({});
@@ -29,7 +36,9 @@ export default function CheckoutPage(){
   const [qrCode,setQrCode]=useState(null);
   const [qrBusy,setQrBusy]=useState(false);
   const [qrMessage,setQrMessage]=useState("");
+  const [paymentError,setPaymentError]=useState("");
   const total=subtotal;
+  useEffect(()=>{const reason=params.get("payment_error");if(reason)setPaymentError(reason);},[params]);
 
   useEffect(()=>{fetch("/api/payments").then(r=>r.json()).then(setPaymentConfig).catch(()=>setPaymentConfig({available:false,keyId:null,mode:"demo"}));},[]);
   function handleChange(event){setForm(current=>({...current,[event.target.name]:event.target.value}));}
@@ -183,7 +192,7 @@ export default function CheckoutPage(){
           <div className="reference-saved"><Icon name="check-circle" size={16}/>You saved {formatPrice(savings)} on this order</div>
         </section>
         <section className="reference-pay-card">
-          {errors.form&&<p className="form-error">{errors.form}</p>}
+          {paymentError&&<p className="form-error">{paymentError}</p>}
           <button type="submit" className="reference-pay-button" disabled={busy||!paymentConfig.available||!scriptReady||(paymentConfig.mode==="live"&&!paymentConfig.livePaymentsEnabled)}>
             <Icon name="lock" size={17}/>{busy?"Opening Razorpay…":"Pay "+formatPrice(total)+" Securely"}
           </button>
