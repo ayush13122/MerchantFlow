@@ -44,13 +44,13 @@ export default function HomePage(){
           </div>
         </div>
 
-        <div className="hero-demo-card">
+        <div className="hero-preview-card">
           <div className="demo-card-head"><div className="demo-agent"><span className="agent-avatar"><Icon name="sparkles" size={16}/></span><div><strong>MerchantFlow AI</strong><small>Shopping assistant · Catalogue mode</small></div></div><span className="online-pill"><i/> Online</span></div>
-          <div className="demo-chat">
+          <div className="preview-chat">
             <div className="chat-preview-user">“I need wireless headphones under ₹7,000 with long battery life.”</div>
             <div className="chat-preview-ai"><span><Icon name="sparkles" size={13}/></span><div>Based on your budget and battery preference, here are three catalogue matches to compare.</div></div>
-            <div className="demo-products">{heroProducts.map(p=><button className="demo-product" key={p.id} onClick={()=>setSelected(p)}><img src={p.image} alt={p.name}/><div><strong>{p.name}</strong><small>{formatPrice(p.price)}</small></div></button>)}</div>
-            <div className="demo-flow"><span>✓ Intent understood</span><span>→</span><span>✓ Products matched</span><span>→</span><span>✓ Ready to explore</span></div>
+            <div className="preview-products">{heroProducts.map(p=><button className="preview-product" key={p.id} onClick={()=>setSelected(p)}><img src={p.image} alt={p.name}/><div><strong>{p.name}</strong><small>{formatPrice(p.price)}</small></div></button>)}</div>
+            <div className="preview-flow"><span>✓ Intent understood</span><span>→</span><span>✓ Products matched</span><span>→</span><span>✓ Ready to explore</span></div>
           </div>
         </div>
       </section>
