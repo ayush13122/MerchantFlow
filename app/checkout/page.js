@@ -67,7 +67,7 @@ export default function CheckoutPage(){
     if(!window.Razorpay){setErrors({form:"Razorpay checkout has not loaded. Refresh the page and try again."});return;}
     setBusy(true);setErrors({});
     try{
-      const created=await fetch("/api/payments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create-order",amount:Math.round(total*100)})});
+      const created=await fetch("/api/payments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create-order",items:cart.map(item=>({id:item.id,quantity:item.quantity}))})});
       const orderData=await created.json();
       if(!created.ok)throw new Error(orderData.error||"Could not create payment order.");
       const checkout=new window.Razorpay({
@@ -100,7 +100,7 @@ export default function CheckoutPage(){
     if(paymentConfig.mode!=="live"){setQrMessage("A real scannable merchant QR requires Razorpay Live Mode. Use the Razorpay Test Checkout while testing.");return;}
     setQrBusy(true);setQrMessage("");setQrCode(null);
     try{
-      const response=await fetch("/api/payments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create-qr",amount:Math.round(total*100)})});
+      const response=await fetch("/api/payments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create-qr",items:cart.map(item=>({id:item.id,quantity:item.quantity}))})});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||"Could not create a Razorpay QR code.");
       setQrCode({id:data.id,imageUrl:data.imageUrl,status:"pending",amount:data.amount,closeBy:data.closeBy});
