@@ -39,12 +39,12 @@ export function AppShell({ children }) {
     {children}
     <footer className="site-footer">
       <div className="footer-main section-wrap">
-        <div className="footer-brand-col"><Link href="/" className="brand footer-brand"><span className="brand-mark"><Icon name="arrow-right" size={17}/></span><span className="brand-name">Merchant<span>Flow</span></span></Link><p>Connect intent. Drive growth.<br/>A more intelligent commerce experience.</p><div className="footer-status"><i/> AI commerce experience · Demo environment</div></div>
+        <div className="footer-brand-col"><Link href="/" className="brand footer-brand"><span className="brand-mark"><Icon name="arrow-right" size={17}/></span><span className="brand-name">Merchant<span>Flow</span></span></Link><p>Connect intent. Drive growth.<br/>A more intelligent commerce experience.</p><div className="footer-status"><i/> AI-assisted commerce platform</div></div>
         <div><strong>Explore</strong><Link href="/discover">Product discovery</Link><Link href="/assistant">AI shopping assistant</Link><Link href="/cart">Shopping cart</Link></div>
         <div><strong>Your account</strong><Link href="/orders">Order history</Link><Link href="/checkout">Checkout</Link><Link href="/growth">Merchant insights</Link></div>
         <div><strong>Project</strong><a href="https://github.com/ayush13122/MerchantFlow" target="_blank" rel="noreferrer">GitHub repository</a><a href="mailto:hello@merchantflow.example">Contact</a><span>Built with Next.js</span></div>
       </div>
-      <div className="footer-bottom section-wrap"><span>© {new Date().getFullYear()} MerchantFlow. Demo storefront.</span><span>Designed around customer intent <b>✳</b></span></div>
+      <div className="footer-bottom section-wrap"><span>© {new Date().getFullYear()} MerchantFlow. Connect intent. Drive growth.</span><span>Designed around customer intent <b>✳</b></span></div>
     </footer>
   </>;
 }
