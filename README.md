@@ -105,3 +105,8 @@ The cart and order history currently use browser local storage. Standard Checkou
 ## License
 
 Project-specific license to be selected before public redistribution.
+
+
+## Merchant UPI QR
+
+Place your own Razorpay merchant QR image at `public/images/merchantflow-payment-qr.png` and set `NEXT_PUBLIC_MERCHANT_UPI_ID` to the matching public UPI ID. This static QR is separate from Razorpay Standard Checkout order/signature verification; use the order checkout flow for payments that must be linked to an order, or implement QR Codes API/webhook reconciliation.
