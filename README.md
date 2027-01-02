@@ -47,6 +47,7 @@ GEMINI_API_KEY=
 RAZORPAY_KEY_ID=
 RAZORPAY_KEY_SECRET=
 NEXT_PUBLIC_APP_URL=http://localhost:3000
+MERCHANTFLOW_ENABLE_LIVE_PAYMENTS=false
 ```
 
 Keep secrets server-side. Never commit `.env.local` or paste credentials into source files.
@@ -54,6 +55,7 @@ Keep secrets server-side. Never commit `.env.local` or paste credentials into so
 - `GEMINI_API_KEY` enables the hosted assistant response. The local catalogue fallback works without it.
 - `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` enable server-side payment order creation and signature verification. Use Razorpay Test Mode first.
 - The order-specific UPI QR option uses Razorpay's QR Codes API, which must be activated for the merchant account and uses Live Mode for scannable merchant QR payments. If QR Codes are not enabled, use the Razorpay-hosted Standard Checkout; available methods are account-dependent.
+- Live payments are disabled by default. Set `MERCHANTFLOW_ENABLE_LIVE_PAYMENTS=true` only after verified product pricing, inventory, persistent order storage and fulfilment are ready.
 
 After changing environment variables in Vercel, redeploy so the new values are available to the deployment.
 
