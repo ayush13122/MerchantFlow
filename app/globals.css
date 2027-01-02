@@ -111,3 +111,122 @@
 @media(max-width:600px){.checkout-heading{align-items:flex-start;flex-direction:column}.checkout-fields{grid-template-columns:1fr}.checkout-fields .field.wide{grid-column:auto}.payment-method-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.checkout-section,.checkout-order-card{padding:15px}.checkout-progress{gap:7px;padding:11px}.checkout-progress span{font-size:7px;gap:4px}.checkout-progress span b{font-size:7px}.checkout-trust-row{grid-template-columns:1fr 1fr}}
 
 
+
+
+/* Reference-matched dark checkout: two-column payment selector */
+.checkout-reference-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,.88fr);gap:28px;align-items:start}
+.checkout-reference-main{display:grid;gap:22px;min-width:0}
+.checkout-reference-layout .checkout-section{background:#101827;border:1px solid #26344b;border-radius:15px;padding:24px;box-shadow:none}
+.checkout-reference-layout .checkout-section-title{display:flex;align-items:center;gap:14px;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid #26344b}
+.checkout-reference-layout .checkout-section-title>span{width:36px;height:36px;border-radius:50%;background:#3478f6;color:white;display:grid;place-items:center;font:800 14px Manrope}
+.checkout-reference-layout .checkout-section-title h2{font:800 19px Manrope;color:#f8fafc;margin:0}
+.checkout-reference-layout .checkout-section-title p{font-size:12px;color:#8796ad;margin:4px 0 0}
+.checkout-reference-layout .checkout-fields{display:grid;grid-template-columns:1fr 1fr;gap:19px 22px}
+.checkout-reference-layout .field{display:block;min-width:0;font-size:12px;font-weight:600;color:#dce5f2}
+.checkout-reference-layout .field.wide{grid-column:1/-1}
+.checkout-reference-layout .reference-required{font-style:normal;color:#fb7185;margin-left:4px}
+.checkout-reference-layout .reference-input-wrap{display:block;position:relative;margin-top:7px}
+.checkout-reference-layout .reference-input-wrap:before{content:"";position:absolute;left:14px;top:50%;width:15px;height:15px;transform:translateY(-50%);opacity:.65;background:currentColor;mask-size:contain;mask-repeat:no-repeat}
+.checkout-reference-layout .field input{width:100%;height:49px;padding:0 14px 0 43px;border:1px solid #2b3a52;border-radius:9px;background:#0a101c;color:#f4f7fb;font-size:13px;outline:none}
+.checkout-reference-layout .field input::placeholder{color:#718096}
+.checkout-reference-layout .field input:focus{border-color:#4385fa;box-shadow:0 0 0 3px rgba(52,120,246,.12)}
+.checkout-reference-layout .field-error{display:block;color:#fb7185;font-size:10px;margin-top:5px}
+.checkout-reference-layout .payment-section{padding-bottom:24px}
+.reference-payment-selector{display:grid;grid-template-columns:minmax(205px,.68fr) minmax(0,1.32fr);min-height:390px;border:1px solid #26364d;border-radius:12px;overflow:hidden;background:#0b1321}
+.reference-payment-tabs{display:flex;flex-direction:column;background:#0a111e;border-right:1px solid #26364d}
+.reference-payment-tab{width:100%;min-height:73px;display:flex;align-items:center;gap:13px;text-align:left;padding:13px 16px;border:0;border-left:3px solid transparent;background:transparent;color:#aab8ca;cursor:pointer;transition:background .15s,color .15s}
+.reference-payment-tab:hover{background:#111e31;color:#f7faff}
+.reference-payment-tab.active{background:#14233b;border-left-color:#4387ff;color:#fff}
+.reference-payment-tab>span{display:grid;gap:3px}
+.reference-payment-tab strong{font:700 13px Manrope;color:inherit}
+.reference-payment-tab small{font-size:10px;color:#8190a7;line-height:1.35}
+.reference-payment-tab.active small{color:#9badc7}
+.reference-payment-content{min-width:0;padding:21px 23px;background:#101827;display:flex;align-items:stretch;justify-content:center}
+.reference-upi-view{width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
+.reference-upi-view h3{font:800 18px Manrope;color:#f8fafc;margin:2px 0 4px}
+.reference-upi-view>p{font-size:13px;color:#9aa9bd;margin:0 0 23px}
+.reference-upi-apps{width:100%;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:3px 0 22px}
+.reference-upi-app{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:58px}
+.reference-upi-app>span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#f9fbff;color:#14213a;font:800 21px Manrope;box-shadow:0 4px 13px rgba(0,0,0,.16)}
+.reference-upi-app small{color:#9aa9bd;font-size:10px}
+.reference-upi-divider{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 16px;color:#8391a6;font-size:11px}
+.reference-upi-divider:before,.reference-upi-divider:after{content:"";height:1px;flex:1;background:#2a394f}
+.reference-qr-area{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.reference-qr-image{width:194px;height:194px;object-fit:contain;background:white;padding:9px;border-radius:14px;border:1px solid #e0e7f0}
+.reference-qr-placeholder{width:194px;height:194px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#172337;border:1px dashed #526680;border-radius:14px;color:#90a3bd}
+.reference-qr-placeholder span{font-size:10px;text-align:center;padding:0 12px}
+.reference-qr-copy{font-size:11px;color:#a2b0c3}
+.reference-qr-message{font-size:10px;line-height:1.5;color:#9db0c9;max-width:350px;margin:0}
+.reference-qr-note{display:block;color:#8190a7;font-size:9px;line-height:1.55;max-width:370px}
+.reference-payment-placeholder{width:100%;min-height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:13px;text-align:center;color:#8fa0b7}
+.reference-payment-placeholder>svg{color:#8192a9}
+.reference-payment-placeholder p{font-size:13px;color:#bac6d6;max-width:320px;margin:0}
+.reference-payment-placeholder span,.reference-payment-placeholder small{font-size:10px;color:#8292a9}
+.reference-qr-tab .reference-qr-image{margin:4px 0}
+.reference-payment-security{display:flex;align-items:center;gap:13px;margin-top:20px;padding:17px 15px;background:#111b28;border:1px solid #263a49;border-radius:10px;color:#e5edf7}
+.reference-payment-security>svg{color:#f5bd4d;flex:none}
+.reference-payment-security>div{display:grid;gap:4px}
+.reference-payment-security strong{font:700 13px Manrope;color:#f3f7fc}
+.reference-payment-security span{font-size:11px;color:#98a8be;line-height:1.55}
+.reference-setup-note{font-size:10px;color:#e4b86b;margin:12px 0 0;line-height:1.5}
+.checkout-reference-side{display:grid;gap:17px;position:sticky;top:95px;min-width:0}
+.checkout-reference-summary,.reference-pay-card,.reference-trust-strip{background:#101827;border:1px solid #26344b;border-radius:14px;padding:21px;box-shadow:none}
+.checkout-reference-summary h2{font:800 18px Manrope;color:#f8fafc;margin:0}
+.checkout-reference-summary>p{font-size:10px;color:#8999b0;margin:4px 0 17px}
+.reference-summary-items{display:grid;gap:14px;padding:0 0 16px;border-bottom:1px solid #2a394f}
+.reference-summary-item{display:grid;grid-template-columns:59px minmax(0,1fr) auto;gap:11px;align-items:center}
+.reference-summary-item img{width:59px;height:59px;object-fit:cover;border-radius:8px;background:#fff}
+.reference-summary-item>div{display:grid;gap:4px;min-width:0}
+.reference-summary-item strong{font:700 12px Manrope;color:#edf3fb}
+.reference-summary-item small{font-size:10px;color:#8e9eb4}
+.reference-summary-item>b{font:700 12px Manrope;color:#f3f6fb;white-space:nowrap}
+.reference-summary-lines{display:grid;gap:14px;padding:17px 0;border-bottom:1px solid #2a394f}
+.reference-summary-lines>div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#d2dce9}
+.reference-summary-lines b{font-weight:600;color:#eaf0f8}
+.reference-summary-lines .discount,.reference-summary-lines .discount b{color:#20bd91}
+.reference-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:19px 0 15px}
+.reference-total>div{display:grid;gap:4px}
+.reference-total strong{font:800 19px Manrope;color:#f8fafc}
+.reference-total small{font-size:10px;color:#93a2b6}
+.reference-total>b{font:800 22px Manrope;color:#f9fbff;white-space:nowrap}
+.reference-saved{display:flex;align-items:center;gap:9px;padding:13px;background:rgba(15,185,129,.08);border:1px solid rgba(28,190,143,.22);border-radius:9px;color:#22c397;font-size:11px;font-weight:700}
+.reference-pay-card{padding:20px}
+.reference-pay-button{width:100%;height:60px;display:flex;align-items:center;justify-content:center;gap:11px;background:#3478f6;border:0;border-radius:10px;color:white;font:800 16px Manrope;cursor:pointer;box-shadow:0 9px 25px rgba(52,120,246,.18)}
+.reference-pay-button:hover{background:#286ce5}
+.reference-pay-button:disabled{opacity:.55;cursor:not-allowed}
+.reference-secure-copy{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:19px;text-align:center;color:#f5bd4d}
+.reference-secure-copy>div{display:grid;gap:4px}
+.reference-secure-copy strong{font:700 12px Manrope;color:#dce5f1}
+.reference-secure-copy span{font-size:10px;color:#91a0b6;line-height:1.5;max-width:270px}
+.reference-trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:15px}
+.reference-trust-strip>div{display:flex;align-items:center;gap:8px;min-width:0;color:#4389ff}
+.reference-trust-strip>div:nth-child(2){color:#23c397}
+.reference-trust-strip>div>span{display:grid;gap:2px;min-width:0}
+.reference-trust-strip b{font:800 10px Manrope;color:#e8eef8;white-space:nowrap}
+.reference-trust-strip small{font-size:8px;color:#91a0b6;white-space:nowrap}
+.checkout-error{display:flex;align-items:center;gap:10px;margin:0 0 17px;padding:13px 15px;background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.24);border-radius:9px;color:#ff9ba9;font-size:11px}
+@media(max-width:1000px){
+ .checkout-reference-layout{grid-template-columns:1fr}
+ .checkout-reference-side{position:static;grid-template-columns:1fr 1fr;align-items:start}
+ .checkout-reference-summary{grid-row:span 2}
+}
+@media(max-width:680px){
+ .checkout-reference-layout .checkout-section{padding:17px}
+ .checkout-reference-layout .checkout-fields{grid-template-columns:1fr}
+ .checkout-reference-layout .field.wide{grid-column:auto}
+ .reference-payment-selector{grid-template-columns:1fr;min-height:0}
+ .reference-payment-tabs{display:grid;grid-template-columns:repeat(2,1fr);border-right:0;border-bottom:1px solid #26364d}
+ .reference-payment-tab{min-height:65px;border-left:0;border-bottom:2px solid transparent;padding:9px 10px;gap:8px}
+ .reference-payment-tab.active{border-left:0;border-bottom-color:#4387ff}
+ .reference-payment-tab strong{font-size:11px}
+ .reference-payment-tab small{font-size:8px}
+ .reference-payment-content{padding:18px 12px}
+ .reference-upi-apps{gap:10px}
+ .reference-upi-app>span{width:47px;height:47px}
+ .checkout-reference-side{display:grid;grid-template-columns:1fr}
+ .checkout-reference-summary{grid-row:auto}
+ .reference-trust-strip{gap:5px;padding:12px}
+ .reference-trust-strip>div{gap:5px}
+ .reference-trust-strip b{font-size:9px}
+ .reference-trust-strip small{font-size:7px}
+}
