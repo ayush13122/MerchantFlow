@@ -4,6 +4,22 @@ function razorpayConfigured(){
   return Boolean(process.env.RAZORPAY_KEY_ID&&process.env.RAZORPAY_KEY_SECRET);
 }
 
+function razorpayAuth(){
+  return "Basic "+Buffer.from(process.env.RAZORPAY_KEY_ID+":"+process.env.RAZORPAY_KEY_SECRET).toString("base64");
+}
+
+async function razorpayRequest(path,options={}){
+  return fetch("https://api.razorpay.com/v1"+path,{
+    ...options,
+    headers:{
+      "Authorization":razorpayAuth(),
+      "Content-Type":"application/json",
+      ...(options.headers||{})
+    },
+    signal:AbortSignal.timeout(12000)
+  });
+}
+
 export async function GET(){
   const available=razorpayConfigured();
   const keyId=available?process.env.RAZORPAY_KEY_ID:null;
@@ -19,16 +35,60 @@ export async function POST(request){
     if(body.action==="create-order"){
       const amount=Number(body.amount);
       if(!Number.isInteger(amount)||amount<100||amount>10000000)return Response.json({error:"Invalid payment amount."},{status:400});
-      const auth=Buffer.from(process.env.RAZORPAY_KEY_ID+":"+process.env.RAZORPAY_KEY_SECRET).toString("base64");
-      const response=await fetch("https://api.razorpay.com/v1/orders",{
+      const response=await razorpayRequest("/orders",{
         method:"POST",
-        headers:{"Authorization":"Basic "+auth,"Content-Type":"application/json"},
-        body:JSON.stringify({amount,currency:"INR",receipt:"mf_"+Date.now(),notes:{source:"merchantflow"}}),
-        signal:AbortSignal.timeout(10000)
+        body:JSON.stringify({amount,currency:"INR",receipt:"mf_"+Date.now(),notes:{source:"merchantflow"}})
       });
       const data=await response.json();
       if(!response.ok)return Response.json({error:data.error?.description||"Payment provider could not create an order."},{status:502});
       return Response.json({id:data.id,amount:data.amount,currency:data.currency,keyId:process.env.RAZORPAY_KEY_ID});
+    }
+
+    if(body.action==="create-qr"){
+      const amount=Number(body.amount);
+      if(!Number.isInteger(amount)||amount<100||amount>10000000)return Response.json({error:"Invalid QR payment amount."},{status:400});
+      if(String(process.env.RAZORPAY_KEY_ID).startsWith("rzp_test_")){
+        return Response.json({error:"A scannable merchant QR requires your Razorpay Live Mode account. Use the Razorpay test checkout while testing."},{status:409});
+      }
+      const closeBy=Math.floor(Date.now()/1000)+60*60;
+      const response=await razorpayRequest("/payments/qr_codes",{
+        method:"POST",
+        body:JSON.stringify({
+          type:"upi_qr",
+          name:"MerchantFlow checkout",
+          usage:"single_use",
+          fixed_amount:true,
+          payment_amount:amount,
+          description:"MerchantFlow order payment",
+          close_by:closeBy,
+          notes:{source:"merchantflow"}
+        })
+      });
+      const data=await response.json();
+      if(!response.ok){
+        const message=data.error?.description||"Razorpay could not create a UPI QR. QR Codes may need to be enabled for your account.";
+        return Response.json({error:message,code:data.error?.code||null},{status:response.status===401?401:502});
+      }
+      if(!data.id||!data.image_url)return Response.json({error:"Razorpay did not return a usable QR image."},{status:502});
+      return Response.json({id:data.id,imageUrl:data.image_url,amount:data.payment_amount,status:data.status,closeBy:data.close_by});
+    }
+
+    if(body.action==="check-qr"){
+      const qrId=body.qrId;
+      if(typeof qrId!=="string"||!/^qr_[A-Za-z0-9]+$/.test(qrId))return Response.json({error:"Invalid QR code reference."},{status:400});
+      const response=await razorpayRequest("/payments/qr_codes/"+encodeURIComponent(qrId),{method:"GET"});
+      const data=await response.json();
+      if(!response.ok)return Response.json({error:data.error?.description||"Unable to check QR payment status."},{status:502});
+      const amountReceived=Number(data.payments_amount_received||0);
+      const paymentAmount=Number(data.payment_amount||0);
+      const captured=Number(data.payments_count_received||0)>0&&amountReceived>=paymentAmount&&paymentAmount>0;
+      return Response.json({
+        id:data.id,
+        status:captured?"paid":data.status==="closed"?"expired":"pending",
+        amountReceived,
+        paymentAmount,
+        paymentCount:Number(data.payments_count_received||0)
+      });
     }
 
     if(body.action==="verify-signature"){
@@ -41,7 +101,7 @@ export async function POST(request){
     }
 
     return Response.json({error:"Unsupported payment action."},{status:400});
-  }catch{
-    return Response.json({error:"Payment request failed."},{status:400});
+  }catch(error){
+    return Response.json({error:error?.name==="TimeoutError"?"Razorpay request timed out. Please try again.":"Payment request failed."},{status:400});
   }
 }
