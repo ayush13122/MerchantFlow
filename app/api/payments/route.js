@@ -18,6 +18,14 @@ function razorpayConfigured(){
   return Boolean(process.env.RAZORPAY_KEY_ID&&process.env.RAZORPAY_KEY_SECRET);
 }
 
+function livePaymentsEnabled(){
+  return process.env.MERCHANTFLOW_ENABLE_LIVE_PAYMENTS==="true";
+}
+
+function livePaymentsBlocked(){
+  return String(process.env.RAZORPAY_KEY_ID||"").startsWith("rzp_live_")&&!livePaymentsEnabled();
+}
+
 function razorpayAuth(){
   return "Basic "+Buffer.from(process.env.RAZORPAY_KEY_ID+":"+process.env.RAZORPAY_KEY_SECRET).toString("base64");
 }
@@ -38,7 +46,7 @@ export async function GET(){
   const available=razorpayConfigured();
   const keyId=available?process.env.RAZORPAY_KEY_ID:null;
   const mode=available?(String(keyId).startsWith("rzp_test_")?"test":"live"):"demo";
-  return Response.json({available,mode,keyId});
+  return Response.json({available,mode,keyId,livePaymentsEnabled:livePaymentsEnabled()});
 }
 
 export async function POST(request){
@@ -47,6 +55,7 @@ export async function POST(request){
     if(!razorpayConfigured())return Response.json({error:"Razorpay is not configured. No payment can be collected."},{status:503});
 
     if(body.action==="create-order"){
+      if(livePaymentsBlocked())return Response.json({error:"Live payments are disabled until MerchantFlow has verified prices, inventory and persistent order fulfilment. Use Test Mode or complete the production checklist first."},{status:403});
       const amount=calculateCartAmount(body.items);
       if(!amount)return Response.json({error:"Invalid cart. Refresh your cart and try again."},{status:400});
       const response=await razorpayRequest("/orders",{
@@ -59,6 +68,7 @@ export async function POST(request){
     }
 
     if(body.action==="create-qr"){
+      if(livePaymentsBlocked())return Response.json({error:"Live QR payments are disabled until MerchantFlow has verified prices, inventory and persistent order fulfilment."},{status:403});
       const amount=calculateCartAmount(body.items);
       if(!amount)return Response.json({error:"Invalid cart. Refresh your cart and try again."},{status:400});
       if(String(process.env.RAZORPAY_KEY_ID).startsWith("rzp_test_")){
