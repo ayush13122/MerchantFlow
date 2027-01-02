@@ -21,7 +21,18 @@ const paths = {
   "message": <><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5Z"/></>,
   "filter": <><path d="M4 7h16M7 12h10m-7 5h4"/><circle cx="8" cy="7" r="1"/><circle cx="15" cy="12" r="1"/></>,
   "package": <><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></>,
-  "calendar": <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></>
+  "calendar": <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></>,
+"smartphone": <><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></>,
+  "credit-card": <><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></>,
+  "landmark": <><path d="M2 8h20L12 3 2 8Z"/><path d="M4 10v8m4-8v8m8-8v8m4-8v8M2 21h20"/></>,
+  "wallet": <><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v16H5a2 2 0 0 1-2-2V6.5Z"/><path d="M3 8h17m-5 5h5"/><circle cx="15" cy="13" r=".6"/></>,
+  "clock": <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+  "qr-code": <><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 0h3v7h-3m-4-1h3"/></>,
+  "shopping-bag": <><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></>,
+  "shield-check": <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></>,
+  "check-circle": <><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></>,
+  "map-pin": <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
+  "clipboard-check": <><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1m-8 8 3 3 6-6"/></>
 };
 
 export function Icon({ name, size = 18, className = "" }) {
