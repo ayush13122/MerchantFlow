@@ -273,3 +273,55 @@ body{background:var(--bg);color:var(--text)}
 .qr-success{display:flex;align-items:center;gap:8px;padding:12px;background:#eefaf4;border:1px solid #d3edde;border-radius:8px;color:#167653;font-size:10px;font-weight:700}
 .qr-expired{padding:12px;background:#fff8ed;border:1px solid #f4e2c2;border-radius:8px;color:#986017;font-size:10px}
 @media(max-width:600px){.merchant-qr-view{flex-direction:column;align-items:flex-start}.merchant-qr-view img{width:min(100%,220px);height:auto;aspect-ratio:1;align-self:center}}
+
+
+/* Customer account order views */
+.orders-list{display:grid;gap:16px}
+.account-order-card{background:#fff;border:1px solid #e2e9f1;border-radius:14px;padding:20px;box-shadow:0 8px 26px rgba(26,45,75,.05)}
+.account-order-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:15px;border-bottom:1px solid #edf0f5}
+.account-order-head>div{display:grid;gap:4px}
+.order-kicker{font-size:8px;letter-spacing:1.1px;font-weight:800;color:#8490a2}
+.account-order-head>div>strong{font:800 14px Manrope;color:#1d2c43}
+.account-order-head small{font-size:9px;color:#8090a3}
+.order-payment-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:99px;font-size:8px;font-weight:800}
+.order-payment-status i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.order-payment-status.verified{background:#eaf8f2;color:#167b59}
+.order-payment-status.pending{background:#fff6e8;color:#9a6417}
+.account-order-items{display:grid;gap:12px;padding:15px 0}
+.account-order-item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px}
+.account-order-item img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#f4f6f9;border:1px solid #edf0f5}
+.account-order-item>div{display:grid;gap:4px}
+.account-order-item>div strong{font:700 10px Manrope;color:#25344b}
+.account-order-item>div span{font-size:8px;color:#7b8799}
+.account-order-item>b{font-size:10px;color:#26354b}
+.account-order-foot{display:grid;grid-template-columns:1fr 1.5fr auto;gap:16px;padding:13px 0;border-top:1px solid #edf0f5;border-bottom:1px solid #edf0f5}
+.account-order-foot>div{display:grid;gap:4px}
+.account-order-foot span{font-size:8px;color:#8290a1}
+.account-order-foot strong{font-size:9px;color:#33435b}
+.account-order-foot .account-order-total{font:800 16px Manrope;color:#1b2a41}
+.account-order-address{display:flex;align-items:flex-start;gap:7px;color:#718096;font-size:9px;line-height:1.6;margin:12px 0 0}
+.account-order-actions{margin-top:13px}
+.confirmation-detail-block{margin:20px 0;padding:16px;text-align:left;border:1px solid #e6ecf3;border-radius:10px;background:#fbfcfe}
+.confirmation-detail-title{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #e8edf3}
+.confirmation-detail-title strong{font:800 11px Manrope;color:#22334b}
+.confirmation-detail-title span{font-size:8px;color:#8490a2}
+.confirmation-detail-block .order-product-row{font-size:10px;padding:5px 0}
+.confirmation-detail-block .summary-total{margin-top:12px}
+.confirmation-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.confirmation-meta-grid>div{display:grid;gap:5px;padding:11px;background:#f7f9fc;border:1px solid #e8edf4;border-radius:8px;text-align:left}
+.confirmation-meta-grid span{font-size:8px;color:#8290a2}
+.confirmation-meta-grid strong{font-size:9px;color:#2b3b53}
+.confirmation-meta-grid .paid-text{color:#16805c}
+.confirmation-meta-grid .pending-text{color:#a16b1c}
+.confirmation-shipping{display:flex;gap:11px;padding:14px;border:1px solid #e2eaf3;border-radius:9px;background:#f8faff;text-align:left;color:#3478e5}
+.confirmation-shipping strong{font-size:9px;color:#24354d}
+.confirmation-shipping p{font-size:9px;color:#65748a;line-height:1.6;margin:4px 0}
+.confirmation-shipping small{font-size:8px;color:#8490a2}
+.demo-confirmation-icon{background:#fff6e8;color:#a26c1b;border-color:#f2e1c2}
+@media(max-width:600px){
+ .account-order-card{padding:14px}
+ .account-order-head{align-items:flex-start;flex-direction:column}
+ .account-order-foot{grid-template-columns:1fr 1fr}
+ .account-order-foot>div:last-child{grid-column:1/-1}
+ .confirmation-meta-grid{grid-template-columns:1fr}
+}
