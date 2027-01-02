@@ -30,8 +30,8 @@ function ConfirmationContent(){
     <div className="confirmation-card">
       <span className={verified?"confirmation-icon":"confirmation-icon demo-confirmation-icon"}><Icon name={verified?"check":"clipboard-check"} size={27}/></span>
       <span className="eyebrow">{verified?"PAYMENT CONFIRMATION":"ORDER CONFIRMATION"}</span>
-      <h1>{verified?"Payment successful":"Demo order created"}</h1>
-      <p>{verified?"Razorpay has confirmed the payment for this order. Keep the order reference below for your records.":"This is a demo order only. No money was collected and this order is not marked as paid."}</p>
+      <h1>{verified?"Payment successful":"Order received"}</h1>
+      <p>{verified?"Razorpay has confirmed the payment for this order. Keep the order reference below for your records.":"Your order details have been saved in this browser. Payment is not confirmed, so no payment success is being reported."}</p>
       <div className="confirmation-ref"><span>ORDER REFERENCE</span><strong>{order.id}</strong></div>
       <div className="confirmation-meta-grid">
         <div><span>Order date</span><strong>{new Date(order.createdAt).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}</strong></div>
