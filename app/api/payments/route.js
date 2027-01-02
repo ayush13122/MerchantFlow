@@ -115,6 +115,24 @@ export async function POST(request){
       });
     }
 
+
+    if(body.action==="fetch-payment"){
+      const paymentId=body.paymentId;
+      if(typeof paymentId!=="string"||!/^pay_[A-Za-z0-9]+$/.test(paymentId))return Response.json({error:"Invalid payment reference."},{status:400});
+      const response=await razorpayRequest("/payments/"+encodeURIComponent(paymentId),{method:"GET"});
+      const data=await response.json();
+      if(!response.ok)return Response.json({error:data.error?.description||"Unable to verify payment with Razorpay."},{status:502});
+      return Response.json({
+        id:data.id,
+        orderId:data.order_id,
+        status:data.status,
+        captured:Boolean(data.captured),
+        amount:Number(data.amount||0),
+        currency:data.currency||"INR",
+        method:data.method||null
+      });
+    }
+
     if(body.action==="verify-signature"){
       const {orderId,paymentId,signature}=body;
       if(typeof orderId!=="string"||typeof paymentId!=="string"||typeof signature!=="string")return Response.json({error:"Missing payment signature fields."},{status:400});
