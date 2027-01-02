@@ -172,24 +172,29 @@ function CheckoutContent(){
             <div className="reference-payment-content" role="tabpanel">
               {activePaymentTab==="UPI"&&<div className="reference-upi-view">
                 <h3>Pay using UPI</h3><p>Pay instantly using any UPI app</p>
-                <div className="reference-upi-apps">{[["G","Google Pay"],["P","PhonePe"],["P","Paytm"],["B","BHIM"],["A","Amazon Pay"]].map(([letter,label],i)=><div className="reference-upi-app" key={label}><span>{letter}</span><small>{label}</small></div>)}</div>
+                <div className="reference-upi-apps">{[["G","Google Pay"],["P","PhonePe"],["P","Paytm"],["B","BHIM"],["A","Amazon Pay"]].map(([letter,label])=><div className="reference-upi-app" key={label}><span>{letter}</span><small>{label}</small></div>)}</div>
                 <div className="reference-upi-divider"><span>Or scan any UPI QR</span></div>
                 <div className="reference-qr-area">
                   {qrCode?.status==="pending"?<img className="reference-qr-image" src={qrCode.imageUrl} alt="Your Razorpay merchant UPI QR"/>:<div className="reference-qr-placeholder"><Icon name="qr-code" size={54}/><span>Your Razorpay QR will appear here</span></div>}
                   <div className="reference-qr-copy">{qrCode?.status==="pending"?"Scan using any supported UPI app":"Generate an order-specific QR using your Razorpay account"}</div>
-                  {qrCode?.status!=="pending"&&paymentConfig.mode==="live"&&paymentConfig.available&&paymentConfig.livePaymentsEnabled&&!upiAddress?<button type="button" className="button button-secondary" disabled={upiAddressBusy} onClick={loadMerchantUpiAddress}>{upiAddressBusy?"Loading UPI ID…":"Show my Razorpay UPI ID"}</button>:null}
-                  {upiAddress&&<p className="reference-upi-id">UPI ID: <strong>{upiAddress}</strong> <button type="button" onClick={()=>navigator.clipboard?.writeText(upiAddress)}>Copy</button></p>}
-                  {qrMessage&&<p className="reference-qr-message">{qrMessage}</p>}
-                  {paymentConfig.mode==="live"&&paymentConfig.available&&paymentConfig.livePaymentsEnabled&&!qrCode?<button type="button" className="button button-secondary" disabled={qrBusy} onClick={generateUpiQr}>{qrBusy?"Generating QR…":"Generate UPI QR"}</button>:null}
+                  {!qrCode&&paymentConfig.mode==="live"&&paymentConfig.available&&paymentConfig.livePaymentsEnabled?<button type="button" className="button button-secondary" disabled={qrBusy} onClick={generateUpiQr}>{qrBusy?"Generating QR…":"Generate UPI QR"}</button>:null}
                   {qrCode?.status==="pending"?<button type="button" className="button button-secondary" disabled={qrBusy} onClick={checkQrStatus}>{qrBusy?"Checking…":"I have paid — verify payment"}</button>:null}
-                  {qrCode?.status==="expired"?<button type="button" className="button button-secondary" onClick={generateUpiQr}>Generate a new QR</button>:null}
-                  {paymentConfig.mode!=="live"&&<small className="reference-qr-note">Use the Razorpay Test Checkout below while using Test Mode credentials. A real scannable QR requires your Live Mode merchant account and QR Codes activation.</small>}
+                  {upiAddress?<p className="reference-upi-id">UPI ID: <strong>{upiAddress}</strong> <button type="button" onClick={()=>navigator.clipboard?.writeText(upiAddress)}>Copy</button></p>:null}
+                  {!upiAddress&&!qrCode&&paymentConfig.mode==="live"&&paymentConfig.available&&paymentConfig.livePaymentsEnabled?<button type="button" className="reference-upi-id-load" disabled={upiAddressBusy} onClick={loadMerchantUpiAddress}>{upiAddressBusy?"Loading UPI ID…":"Show my Razorpay UPI ID"}</button>:null}
+                  {qrMessage&&<p className="reference-qr-message">{qrMessage}</p>}
+                  {paymentConfig.mode!=="live"&&<small className="reference-qr-note">Use Razorpay Test Checkout with Test Mode credentials. A real scannable QR requires your Live Mode merchant account and QR Codes activation.</small>}
                 </div>
               </div>}
               {activePaymentTab==="Cards"&&<div className="reference-payment-placeholder"><Icon name="credit-card" size={43}/><p>Enter your credit or debit card details in the secure Razorpay checkout window.</p><span>Card numbers and CVV are not collected by MerchantFlow.</span></div>}
               {activePaymentTab==="NetBanking"&&<div className="reference-payment-placeholder"><Icon name="landmark" size={43}/><p>Select your bank in the secure Razorpay window.</p></div>}
               {activePaymentTab==="Wallets"&&<div className="reference-payment-placeholder"><Icon name="wallet" size={43}/><p>Choose an available wallet in the secure Razorpay window.</p></div>}
-              {activePaymentTab==="QR"&&<div className="reference-payment-placeholder reference-qr-tab"><Icon name="qr-code" size={43}/><p>Generate a UPI QR for this order using your Razorpay merchant account.</p>{qrCode?.status==="pending"?<img className="reference-qr-image" src={qrCode.imageUrl} alt="Your Razorpay merchant UPI QR"/>:<p className="reference-qr-note">The QR is created dynamically for your order. No other merchant's QR or UPI ID is used.</p>}{qrMessage&&<small>{qrMessage}</small>}{paymentConfig.mode==="live"&&paymentConfig.available&&paymentConfig.livePaymentsEnabled&&!qrCode?<button type="button" className="button button-secondary" disabled={qrBusy} onClick={generateUpiQr}>Generate UPI QR</button>:null}{qrCode?.status==="pending"?<button type="button" className="button button-secondary" disabled={qrBusy} onClick={checkQrStatus}>Verify payment</button>:null}</div>}
+              {activePaymentTab==="QR"&&<div className="reference-payment-placeholder reference-qr-tab">
+                <h3>Scan & Pay</h3>
+                <p>Your MerchantFlow QR is generated by your Razorpay account and linked to this order.</p>
+                {qrCode?.status==="pending"?<><img className="reference-qr-image" src={qrCode.imageUrl} alt="Your Razorpay merchant UPI QR"/><button type="button" className="button button-secondary" disabled={qrBusy} onClick={checkQrStatus}>{qrBusy?"Checking…":"Verify payment"}</button></>:<><Icon name="qr-code" size={43}/>{paymentConfig.mode==="live"&&paymentConfig.available&&paymentConfig.livePaymentsEnabled?<button type="button" className="button button-secondary" disabled={qrBusy} onClick={generateUpiQr}>{qrBusy?"Generating QR…":"Generate UPI QR"}</button>:<p className="reference-qr-note">A scannable QR requires your Live Mode merchant account and QR Codes activation.</p>}</>}
+                {qrMessage&&<small>{qrMessage}</small>}
+              </div>}
+
             </div>
           </div>
           <div className="reference-payment-security"><Icon name="lock" size={19}/><div><strong>Secure Checkout</strong><span>Your payment information is encrypted and protected by Razorpay.</span></div></div>
