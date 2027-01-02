@@ -22,15 +22,15 @@ export default function ProductModal({product,onClose}) {
       <div className="modal-content">
         <span className="eyebrow">{product.category.replace("home-kitchen","HOME & KITCHEN")}</span>
         <h2 id="modal-product-title">{product.name}</h2>
-        <div className="modal-rating"><span>★★★★★</span><b>{product.rating}/5</b><small>{Number(product.reviews).toLocaleString("en-IN")} demo reviews</small></div>
+        <div className="modal-rating"><span>★★★★★</span><b>{product.rating}/5</b><small>{Number(product.reviews).toLocaleString("en-IN")} reviews</small></div>
         <p className="modal-description">{product.description}</p>
         <div className="modal-price"><strong>{formatPrice(product.price)}</strong><del>{formatPrice(product.originalPrice)}</del><span>{product.discount}% off</span></div>
-        <div className="modal-stock"><i className={product.inStock?"in-stock":"out-stock"}/>{product.inStock?(product.stockCount<=10?`Only ${product.stockCount} left in this demo catalogue`:"Available in demo catalogue"):"Currently unavailable"}</div>
+        <div className="modal-stock"><i className={product.inStock?"in-stock":"out-stock"}/>{product.inStock?(product.stockCount<=10?`Only ${product.stockCount} left`:"Available"):"Currently unavailable"}</div>
         <div className="modal-divider"/>
         <strong className="features-title">Product highlights</strong>
         <ul className="feature-list">{product.features.map(feature=><li key={feature}><Icon name="check" size={15}/>{feature}</li>)}</ul>
         <button className="button button-primary modal-add" disabled={!product.inStock} onClick={()=>{addItem(product.id);onClose();}}><Icon name="bag" size={16}/> Add to cart · {formatPrice(product.price)}</button>
-        <small className="demo-disclaimer">Catalogue details and prices are illustrative demo data.</small>
+        
       </div>
     </div>
   </div>;
